@@ -15,7 +15,11 @@ The system needs to support multiple Content Server configurations.  Each conten
 The system needs to support the two types of Content Servers:
 * Content that can be managed (created / updated / deleted) by the Resource Server
 When creating / registering a new UMA resource, the Resource Server may be configured to managed the content's life-cycle (via a RO application)
-For a "create" operation, the full URL, of the newly created content, is stored in the resource's meta data (content.url)
+For a "create" operation, the full URL, of the newly created content, is stored in the resource's meta data (`content.url`)
 * Content is only "referenced' by the Resource Server
 When creating / registering a new UMA resource, the Resource Server is given a URL, this should be verified
-For a "create" operation, the URL is stored in the resource's meta data (content.url)
+For a "create" operation, the URL is stored in the resource's meta data (`content.url`)
+
+# What
+
+
