@@ -33,4 +33,30 @@ The content object supports the following elements:
 | csid | Attribute | Content Server identifier | true |
 | url | Attribute | HTTP URL | true
 
+### Examples
+
+The embedded (default) content server:
+```json
+{
+    "meta": { },
+    "content" : {
+        "csid": "mongo",
+        "url": "https://content.example.com:443/content-server/data/3580def2-c1f5-4043-b955-46e0ced14a47"
+    },
+    "register": "..."
+}
+```
+
+An external (FHIR) server:
+```json
+{
+    "meta": { },
+    "content" : {
+        "csid": "fhir",
+        "url": "https://thinkon.smilecdr.com/fhir-request/Claim?patient=4702"
+    },
+    "register": "..."
+}
+```
+
 
