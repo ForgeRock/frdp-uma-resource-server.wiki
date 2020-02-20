@@ -110,13 +110,13 @@ Sample "create" POST with data, default `csid` is used (which is "mongo"):
 
 ### Read
 
-1. Get the content URL from the resource data (content.url) and the Content Server Id (content.csid)
-1. Get the action defined for the "read" operation (servers.{csid}.operations.read.action)
-1. If action is "get" \
-Get any headers that are defined for the "read" operation (servers.{csid}.operations.read.headers) \
+1. Get the content URL from the resource data (`content.url`) and the Content Server Id (`content.csid`)
+1. Get the **action** defined for the "read" operation (`servers.{csid}.operations.read.action`)
+1. If **action** is `get` \
+Get any headers that are defined for the "read" operation (`servers.{csid}.operations.read.headers`) \
 Execute HTTP GET method to obtain the content data, assumed JSON \
 Return the content \
-1. Else (action is "reference") \
+1. Else (**action** is `reference`) \
 Return the URL
 
 ### Update
