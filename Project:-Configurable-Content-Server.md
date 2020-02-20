@@ -30,8 +30,8 @@ The content object supports the following elements:
 
 | Element | Type | Description | Required |
 | ------- | ---- | ----------- | -------- |
-| csid | Attribute | Content Server identifier | true |
-| url | Attribute | HTTP URL | true
+| `csid` | Attribute | Content Server identifier | true |
+| `url` | Attribute | HTTP URL | true
 
 ### Examples
 
@@ -58,5 +58,80 @@ An external (FHIR) server:
     "register": "..."
 }
 ```
+
+## Content life-cycle:
+
+When content is associated with a resource the following procedures will apply:
+
+### Create, option 1: URL is provided
+
+1. The Resource Owner application provides the following data: \
+the Content Server Identifier (`csid`) ... if missing, use the default `csid` \
+a **URL that references the content**
+1. The "create" operation, for a provided "url", supports two configurations for an **action** \
+If **action** is `get` ... the URL is tested, if the response is not a `200:OK`, an error is generated \
+If **action** is `reference` ... no test is performed
+1. Store the URL and the `csid` in the resource record
+
+Sample "create" POST with URL:
+
+```json
+{
+    "meta": { ... },
+    "content": {
+        "csid": "fhir",
+        "url": "https://content.example.com/data/mydata"
+    }
+}
+```
+
+Create, option 2: JSON data is provided
+
+The Resource Owner application provides the following data:
+the Content Server Identifier (csid) ... if missing, use the default csid
+the JSON data
+The configured Content Server "create" operation is used to store the JSON data, if not successful an error is returned
+It is assumed that the action will be "post". (mapped to HTTP POST Method)
+The "url" attribute (servers.{csid}.operations.create.url) will be used for the create operation
+Get any headers that are defined (servers.{csid}.operations.create.headers)
+The operation, for storing the JSON data, MUST return the URL in the HTTP Response Header named "Location"
+Store the URL (returned from the create operation) and the csid in the resource record
+Sample "create" POST with data, default "csid" is used (which is "mongo"):
+
+{
+    "meta": { ... },
+    "content": {
+        "data": {
+            ...
+        }
+    },
+    ...
+}
+
+Read
+
+Get the content URL from the resource data (content.url) and the Content Server Id (content.csid)
+Get the action defined for the "read" operation (servers.{csid}.operations.read.action)
+If action is "get"
+Get any headers that are defined for the "read" operation (servers.{csid}.operations.read.headers)
+Execute HTTP GET method to obtain the content data, assumed JSON
+Return the content
+Else (action is "reference")
+Return the URL
+Update
+
+Get the content URL from the resource data (content.url) and the Content Server Id (content.csid)
+Does the Content Server implement the "update" operation, if not return error
+Get the HTTP method defined for the "update" operation (servers.{csid}.operations.update.method)
+Get any headers that are defined for the "update" operation (servers.{csid}.operations.update.headers)
+Use the provided JSON data to replace the existing content
+Execute HTTP method to update the content data
+Delete
+
+Get the content URL from the resource data (content.url) and the Content Server Id (content.csid)
+Does the Content Server implement the "delete" operation, if not return error
+Get the HTTP method defined for the "delete" operation (servers.{csid}.operations.delete.method)
+Get any headers that are defined for the "delete" operation (servers.{csid}.operations.delete.headers)
+Execute HTTP method to delete the content data
 
 
