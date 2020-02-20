@@ -1,1 +1,21 @@
-# Overview 
+# Why 
+
+The Content Server (CS) contains "content" that is associated to a resource.  It is assumed that the "content" is JSON data.  The "content" is used during the UMA use cases.  The Content Server may be an existing system or may be a new service.  The Resource Server needs a flexible way to configure access to different Content Servers that expose a REST interface.
+
+# How
+
+An UMA resource may be associated with content.  If there is content, the Resource Server can be configured to either store the content (JSON) in a default Content Server or provide a reference (URL) to an external Content Server.
+
+The system needs to support multiple Content Server configurations.  Each content server may be configured to support the following operations:
+* Create
+* Read
+* Update
+* Delete
+
+The system needs to support the two types of Content Servers:
+* Content that can be managed (created / updated / deleted) by the Resource Server
+When creating / registering a new UMA resource, the Resource Server may be configured to managed the content's life-cycle (via a RO application)
+For a "create" operation, the full URL, of the newly created content, is stored in the resource's meta data (content.url)
+* Content is only "referenced' by the Resource Server
+When creating / registering a new UMA resource, the Resource Server is given a URL, this should be verified
+For a "create" operation, the URL is stored in the resource's meta data (content.url)
