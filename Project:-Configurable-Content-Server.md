@@ -136,4 +136,26 @@ Return the URL
 1. Get any headers that are defined for the "delete" operation (`servers.{csid}.operations.delete.headers`)
 1. Execute HTTP method to delete the content data
 
+## Configuration:
+
+
+A JSON file content-server.json will contain the configuration of all Content Servers.
+
+| Elements | Type | Description | Required |
+| -------- | ---- | ----------- | -------- |
+| default | Attribute | The default Content Server id | true
+| servers | Array | A collection of JSON objects that represent a REST service | true
+| servers.{csid} | Object | Identifier for the content server | true
+| servers.{csid}.label | Attribute | Short name for the service, used by an end-user interface | false
+| servers.{csid}.description | Attribute | Details about the service, used by an end-user interface | false
+| servers.{csid}.comment | Attribute | Any comment related to the service | false
+| servers.{csid}.enabled | Attribute | Is the server available for use | true
+| servers.{csid}.reference | Attribute | URL is "reference" only, do not process operations (default: false) | false
+| servers.{csid}.operations | Object | Contains available processing operations (see below) | true
+| servers.{csid}.operations.{opid} | Object | Identifier for the operation | true
+| servers.{csid}.operations.{opid}.action | Attribute | What should be done with the URL | true
+| servers.{csid}.operations.{opid}.url | Attribute | HTTP URL, primarily for create [POST] | true 
+| servers.{csid}.operations.{opid}.headers | Object | Contains HTTP headers that will be added to the request | false
+| servers.{csid}.operations.{opid}.headers.{name} | Attribute | Header name and its value | false
+
 
