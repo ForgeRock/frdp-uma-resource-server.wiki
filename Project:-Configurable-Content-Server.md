@@ -22,4 +22,15 @@ For a "create" operation, the URL is stored in the resource's meta data (`conten
 
 # What
 
+## Resources:
+
+All resources, in the Resource Server, have meta-data.  When a resource is associated to content (JSON) a content object is added to the meta-data.
+
+The content object supports the following elements:
+
+| Element | Type | Description | Required |
+| ------- | ---- | ----------- | -------- |
+| csid | Attribute | Content Server identifier | true |
+| url | Attribute | HTTP URL | true
+
 
