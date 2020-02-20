@@ -173,3 +173,15 @@ Replaces the resource's related content by using the "method" and the URL
 - delete \
 Removes the resource's related content by using the "method" and the URL
 
+### Actions
+
+| Name | Description | Notes |
+| ---- | ----------- | ----- |
+| `post` | HTTP POST Method | Requires setting the "url" attribute. Will use defined headers
+| `get` | HTTP GET Method	| Will use defined headers
+| `put` | HTTP PUT Method	| Will use defined headers
+| `delete` | HTTP DELETE Method | Will use defined headers
+| `reference` | manage URL value only | The URL will not be used to access any external service
+
+
+
