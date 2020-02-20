@@ -199,6 +199,10 @@ The `default` attribute is set to a configured server.  This is used when an app
 | | | **read**: Uses HTTP GET with the stored resource content.url attribute, obtains the content from the external service. Will include the declared headers
 | | | **update**: Will replace the value of the content.url attribute
 | | | **delete**: Will delete the value of the content.url attribute
+| `refurl` | No JSON content is ever provided ... a URL is provided when the resource is created | **create**: Will set the value of the content.url attribute.
+| | | **read**: Will read the value of the content.url attribute, and return the URL 
+| | | **update**: Will replace the value of the content.url attribute
+| | | **delete**: Will delete the value of the content.url attribute
 
 ```json
 {
