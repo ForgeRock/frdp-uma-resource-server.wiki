@@ -189,13 +189,16 @@ Removes the resource's related content by using the "method" and the URL
 
 The `default` attribute is set to a configured server.  This is used when an application (RO and RqP) does not specify the Content Server Identifier (`csid`). There are three configured Content Servers, only one is enabled
 
-| csid | description | operations
+| CSid | Description | Operations
 | ---- | ----------- | ----------
 | `mongo` | Default reference Content Server which used MongoDB to store resource content | **create**: Uses HTTP POST to the URL defined in the "url" attribute Will include the declared headers
 | | | **read**: Uses HTTP GET with the stored resource `content.url` attribute. Will include the declared headers
 | | | **update**: Uses HTTP PUT with the stored resource `content.url` attribute. Will include the declared headers
 | | | **delete**: Uses HTTP GET with the stored resource `content.url` attribute
-
+| `fhir` | No JSON content is ever provided ... a URL is provided when the resource is created | **create**: Uses HTTP GET with the content.url attribute, test the existence of a valid URL. Will include the declared headers. Generates an error if GET fails (not 200:OK)
+| | | **read**: Uses HTTP GET with the stored resource content.url attribute, obtains the content from the external service. Will include the declared headers
+| | | **update**: Will replace the value of the content.url attribute
+| | | **delete**: Will delete the value of the content.url attribute
 
 ```json
 {
