@@ -121,19 +121,19 @@ Return the URL
 
 ### Update
 
-1. Get the content URL from the resource data (content.url) and the Content Server Id (content.csid)
+1. Get the content URL from the resource data (`content.url`) and the Content Server Id (`content.csid`)
 1. Does the Content Server implement the "update" operation, if not return error
-1. Get the HTTP method defined for the "update" operation (servers.{csid}.operations.update.method)
-1. Get any headers that are defined for the "update" operation (servers.{csid}.operations.update.headers)
+1. Get the HTTP method defined for the "update" operation (`servers.{csid}.operations.update.method`)
+1. Get any headers that are defined for the "update" operation (`servers.{csid}.operations.update.headers`)
 1. Use the provided JSON data to replace the existing content
 1. Execute HTTP method to update the content data
 
 ### Delete
 
-1. Get the content URL from the resource data (content.url) and the Content Server Id (content.csid)
+1. Get the content URL from the resource data (`content.url`) and the Content Server Id (`content.csid`)
 1. Does the Content Server implement the "delete" operation, if not return error
-1. Get the HTTP method defined for the "delete" operation (servers.{csid}.operations.delete.method)
-1. Get any headers that are defined for the "delete" operation (servers.{csid}.operations.delete.headers)
+1. Get the HTTP method defined for the "delete" operation (`servers.{csid}.operations.delete.method`)
+1. Get any headers that are defined for the "delete" operation (`servers.{csid}.operations.delete.headers`)
 1. Execute HTTP method to delete the content data
 
 
