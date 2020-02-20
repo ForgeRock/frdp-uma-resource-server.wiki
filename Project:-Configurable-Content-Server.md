@@ -7,10 +7,10 @@ The Content Server (CS) contains "content" that is associated to a resource.  It
 An UMA resource may be associated with content.  If there is content, the Resource Server can be configured to either store the content (JSON) in a default Content Server or provide a reference (URL) to an external Content Server.
 
 The system needs to support multiple Content Server configurations.  Each content server may be configured to support the following operations:
-* Create
-* Read
-* Update
-* Delete
+- Create
+- Read
+- Update
+- Delete
 
 The system needs to support the two types of Content Servers:
 * Content that can be managed (created / updated / deleted) by the Resource Server
@@ -77,7 +77,7 @@ Sample "create" POST with URL:
 
 ```json
 {
-    "meta": { ... },
+    "meta": { },
     "content": {
         "csid": "fhir",
         "url": "https://content.example.com/data/mydata"
@@ -85,28 +85,28 @@ Sample "create" POST with URL:
 }
 ```
 
-Create, option 2: JSON data is provided
+### Create, option 2: JSON data is provided
 
-The Resource Owner application provides the following data:
-the Content Server Identifier (csid) ... if missing, use the default csid
+1. The Resource Owner application provides the following data: \
+the Content Server Identifier (`csid`) ... if missing, use the default `csid` \
 the JSON data
-The configured Content Server "create" operation is used to store the JSON data, if not successful an error is returned
-It is assumed that the action will be "post". (mapped to HTTP POST Method)
-The "url" attribute (servers.{csid}.operations.create.url) will be used for the create operation
-Get any headers that are defined (servers.{csid}.operations.create.headers)
-The operation, for storing the JSON data, MUST return the URL in the HTTP Response Header named "Location"
-Store the URL (returned from the create operation) and the csid in the resource record
-Sample "create" POST with data, default "csid" is used (which is "mongo"):
+1. The configured Content Server "create" operation is used to store the JSON data, if not successful an error is returned \
+It is assumed that the **action** will be `post`. (mapped to HTTP POST Method) \
+The "url" attribute (`servers.{csid}.operations.create.url`) will be used for the create operation \
+Get any headers that are defined (`servers.{csid}.operations.create.headers`) \
+The operation, for storing the JSON data, MUST return the URL in the HTTP Response Header named `Location`
+1. Store the URL (returned from the create operation) and the csid in the resource record
 
+Sample "create" POST with data, default `csid` is used (which is "mongo"):
+
+```json
 {
-    "meta": { ... },
+    "meta": { },
     "content": {
-        "data": {
-            ...
-        }
-    },
-    ...
+        "data": { }
+    }
 }
+```
 
 Read
 
