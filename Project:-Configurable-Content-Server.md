@@ -183,5 +183,91 @@ Removes the resource's related content by using the "method" and the URL
 | `delete` | HTTP DELETE Method | Will use defined headers
 | `reference` | manage URL value only | The URL will not be used to access any external service
 
+### Example
 
+`content-server.json`
+
+```json
+{
+    "comment": "Content Servers",
+    "default": "mongo",
+    "servers": {
+        "mongo": {
+            "label": "MongoDB Content Server",
+            "description": "The reference implementation sample Content Service, using MongoDB",
+            "comment": "The default Content Server, REST interface to MongoDB",
+            "enabled": true,
+            "operations": {
+                "create": {
+                    "action": "post",
+                    "url": "https://idp.frdpcloud.com:443/content-server/rest/content-server/content",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                },
+                "read": {
+                    "action": "get",
+                    "headers": {
+                        "Accept": "application/json"
+                    }
+                },
+                "update": {
+                    "action": "put",
+                    "headers": {
+                        "Content-Type": "application/json"
+                    }
+                },
+                "delete": {
+                    "action": "delete",
+                }
+            }
+        },
+        "fhir": {
+            "label": "SmileCDR FHIR",
+            "description": "This is the SmileCDR sample FHIR service",
+            "comment": "Example FHIR URL https://thinkon.smilecdr.com/fhir-request/Claim?patient=4702",
+            "enabled": false,
+            "operations": {
+                "create": {
+                    "comment": "Test the provided URL, returns error if not 200:OK",
+                    "action": "get",
+                    "headers": {
+                        "Accept": "application/json"
+                    }
+                },
+                "read": {
+                    "action": "get",
+                    "headers": {
+                        "Accept": "application/json"
+                    }
+                },
+                "update": {
+                    "action": "reference"
+                },
+                "delete": {
+                    "action": "reference"
+                }
+            }
+        },
+        "refurl": {
+            "comment": "The URL is only for reference, it is NOT use to manage/access external content",
+            "enabled": false,
+            "operations": {
+                "create": {
+                    "action": "reference"
+                },
+                "read": {
+                    "action": "reference"
+                },
+                "update": {
+                    "action": "reference"
+                },
+                "delete": {
+                    "action": "reference"
+                }
+            }
+        }
+    }
+}
+```
 
