@@ -207,10 +207,10 @@ The `default` attribute is set to a configured server.  This is used when an app
 
 ```json
 {
-    "comment": "Content Servers",
-    "default": "mongo",
-    "servers": {
-        "mongo": {
+    "comment": "Content Services",
+    "services": [
+        {
+            "id": "default",
             "label": "MongoDB Content Server",
             "description": "The reference implementation sample Content Service, using MongoDB",
             "comment": "The default Content Server, REST interface to MongoDB",
@@ -218,7 +218,7 @@ The `default` attribute is set to a configured server.  This is used when an app
             "operations": {
                 "create": {
                     "action": "post",
-                    "url": "https://idp.frdpcloud.com:443/content-server/rest/content-server/content",
+                    "uri": "https://uma.example.com:443/content-server/rest/content-server/content",
                     "headers": {
                         "Content-Type": "application/json"
                     }
@@ -229,21 +229,22 @@ The `default` attribute is set to a configured server.  This is used when an app
                         "Accept": "application/json"
                     }
                 },
-                "update": {
+                "replace": {
                     "action": "put",
                     "headers": {
                         "Content-Type": "application/json"
                     }
                 },
                 "delete": {
-                    "action": "delete",
+                    "action": "delete"
                 }
             }
         },
-        "fhir": {
-            "label": "SmileCDR FHIR",
-            "description": "This is the SmileCDR sample FHIR service",
-            "comment": "Example FHIR URL https://thinkon.smilecdr.com/fhir-request/Claim?patient=4702",
+        {
+            "id": "fhir",
+            "label": "FHIR",
+            "description": "This is the sample FHIR service",
+            "comment": "Example FHIR URL https://fhir.example.com:443/fhir-request/Claim?patient=1234",
             "enabled": false,
             "operations": {
                 "create": {
@@ -259,7 +260,7 @@ The `default` attribute is set to a configured server.  This is used when an app
                         "Accept": "application/json"
                     }
                 },
-                "update": {
+                "replace": {
                     "action": "reference"
                 },
                 "delete": {
@@ -267,7 +268,8 @@ The `default` attribute is set to a configured server.  This is used when an app
                 }
             }
         },
-        "refurl": {
+        {
+            "id": "refonly",
             "comment": "The URL is only for reference, it is NOT use to manage/access external content",
             "enabled": false,
             "operations": {
@@ -277,7 +279,7 @@ The `default` attribute is set to a configured server.  This is used when an app
                 "read": {
                     "action": "reference"
                 },
-                "update": {
+                "replace": {
                     "action": "reference"
                 },
                 "delete": {
@@ -285,7 +287,7 @@ The `default` attribute is set to a configured server.  This is used when an app
                 }
             }
         }
-    }
+    ]
 }
 ```
 
