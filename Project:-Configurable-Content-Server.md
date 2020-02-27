@@ -40,7 +40,7 @@ The embedded (default) content server:
 {
     "meta": { },
     "content" : {
-        "csid": "mongo",
+        "csid": "default",
         "url": "https://content.example.com:443/content-server/data/3580def2-c1f5-4043-b955-46e0ced14a47"
     },
     "register": "..."
