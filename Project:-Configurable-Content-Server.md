@@ -80,7 +80,7 @@ Sample "create" POST with URL:
     "meta": { },
     "content": {
         "csid": "fhir",
-        "url": "https://content.example.com/data/mydata"
+        "uri": "https://content.example.com/data/mydata"
     }
 }
 ```
@@ -97,12 +97,13 @@ Get any headers that are defined (`servers.{csid}.operations.create.headers`) \
 The operation, for storing the JSON data, MUST return the URL in the HTTP Response Header named `Location`
 1. Store the URL (returned from the create operation) and the csid in the resource record
 
-Sample "create" POST with data, default `csid` is used (which is "mongo"):
+Sample "create" POST with data, default `csid` is used:
 
 ```json
 {
     "meta": { },
     "content": {
+        "csid": "default",
         "data": { }
     }
 }
