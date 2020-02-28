@@ -155,8 +155,9 @@ A JSON file `content-service.json` will contain the configuration of all Content
 | `services[0].operations.{opid}` | Object | Identifier for the operation | true
 | `services[0].operations.{opid}.action` | Attribute | What should be done with the URL | true
 | `services[0].operations.{opid}.uri` | Attribute | HTTP URL, primarily used for create, POST | true 
-| `services[0].operations.{opid}.headers` | Object | Contains HTTP headers that will be added to the request | false
-| `services[0].operations.{opid}.headers.{name}` | Attribute | Header name and its value | false
+| `services[0].operations.{opid}.headers` | Array | Contains HTTP headers that will be added to the request | false
+| `services[0].operations.{opid}.headers[0].name` | Attribute | Header name | false
+| `services[0].operations.{opid}.headers[0].value` | Attribute | Header value | false
 
 ### Operations
 
@@ -218,21 +219,30 @@ There are three configured Content Services, only the `default` one is enabled b
                 "create": {
                     "action": "post",
                     "uri": "https://uma.example.com:443/content-server/rest/content-server/content",
-                    "headers": {
-                        "Content-Type": "application/json"
-                    }
+                    "headers": [ 
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
                 },
                 "read": {
                     "action": "get",
-                    "headers": {
-                        "Accept": "application/json"
-                    }
+                    "headers": [
+                        {
+                            "name": "Accept",
+                            "value": "application/json"
+                        }
+                    ]
                 },
                 "replace": {
                     "action": "put",
-                    "headers": {
-                        "Content-Type": "application/json"
-                    }
+                    "headers": [ 
+                        {
+                            "name": "Content-Type",
+                            "value": "application/json"
+                        }
+                    ]
                 },
                 "delete": {
                     "action": "delete"
@@ -249,15 +259,21 @@ There are three configured Content Services, only the `default` one is enabled b
                 "create": {
                     "comment": "Test the provided URL, returns error if not 200:OK",
                     "action": "get",
-                    "headers": {
-                        "Accept": "application/json"
-                    }
+                    "headers": [
+                        {
+                            "name": "Accept",
+                            "value": "application/json"
+                        }
+                    ]
                 },
                 "read": {
                     "action": "get",
-                    "headers": {
-                        "Accept": "application/json"
-                    }
+                    "headers": [
+                        {
+                            "name": "Accept",
+                            "value": "application/json"
+                        }
+                    ]
                 },
                 "replace": {
                     "action": "reference"
