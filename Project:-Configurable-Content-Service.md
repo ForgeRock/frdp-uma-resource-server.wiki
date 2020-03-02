@@ -30,7 +30,7 @@ The content object supports the following elements:
 
 | Element | Type | Description | Required |
 | ------- | ---- | ----------- | -------- |
-| `csid` | Attribute | Content Service identifier | true |
+| `id` | Attribute | Content Service identifier | true |
 | `uri` | Attribute | Uniform Resource Identifier | true |
 
 ### Examples
@@ -40,7 +40,7 @@ The embedded (default) content service:
 {
     "meta": { },
     "content" : {
-        "csid": "default",
+        "id": "default",
         "uri": "https://content.example.com:443/content-server/data/3580def2-c1f5-4043-b955-46e0ced14a47"
     },
     "register": "..."
@@ -52,7 +52,7 @@ An external (FHIR) server:
 {
     "meta": { },
     "content" : {
-        "csid": "fhir",
+        "id": "fhir",
         "uri": "https://fhir.healthcare.com:443/fhir-request/Claim?patient=4702"
     },
     "register": "..."
@@ -66,7 +66,7 @@ When content is associated with a resource the following operations apply:
 ### Create, option 1: URL is provided
 
 1. The Resource Owner application provides the following data: \
-The Content Service Identifier (`csid`)  \
+The Content Service Identifier (`id`)  \
 A **URI** that references the content
 1. The `CREATE` operation, for a provided "uri", supports two configurations for an **action** \
 If **action** is `get` ... the URI is tested, if the response is not a `200:OK`, an error is generated \
@@ -79,7 +79,7 @@ Sample "create" POST with URI:
 {
     "meta": { },
     "content": {
-        "csid": "fhir",
+        "id": "fhir",
         "uri": "https://content.example.com/data/mydata"
     }
 }
@@ -88,7 +88,7 @@ Sample "create" POST with URI:
 ### Create, option 2: JSON data is provided
 
 1. The Resource Owner application provides the following data: \
-The Content Service Identifier (`csid`) \
+The Content Service Identifier (`id`) \
 The JSON data
 1. The configured Content Service `CREATE` operation is used to store the JSON data, if not successful an error is returned \
 It is assumed that the **action** will be `post`. (mapped to HTTP POST Method) \
@@ -97,13 +97,13 @@ Get any headers that are defined (`servers[0].operations.create.headers`) \
 The operation, for storing the JSON data, MUST return the URI in the HTTP Response Header named `Location`
 1. Store the URI (returned from the create operation) and the csid in the resource record
 
-Sample "create" POST with data, default `csid` is used:
+Sample "create" POST with data, default `id` is used:
 
 ```json
 {
     "meta": { },
     "content": {
-        "csid": "default",
+        "id": "default",
         "data": { }
     }
 }
@@ -111,7 +111,7 @@ Sample "create" POST with data, default `csid` is used:
 
 ### Read
 
-1. Get the content URI from the resource data (`content.uri`) and the Content Service Id (`content.csid`)
+1. Get the content URI from the resource data (`content.uri`) and the Content Service Id (`content.id`)
 1. Get the **action** defined for the `READ` operation (`servers[0].operations.read.action`)
 1. If **action** is `get` \
 Get any headers that are defined for the `READ` operation (`servers[0].operations.read.headers`) \
@@ -122,7 +122,7 @@ Return the URI
 
 ### Replace
 
-1. Get the content URI from the resource data (`content.uri`) and the Content Service Id (`content.csid`)
+1. Get the content URI from the resource data (`content.uri`) and the Content Service Id (`content.id`)
 1. Does the Content Service implement the `REPLACE` operation, if not return error
 1. Get the HTTP method defined for the `REPLACE` operation (`servers[0].operations.update.method`)
 1. Get any headers that are defined for the `REPLACE` operation (`servers[0].operations.update.headers`)
@@ -131,7 +131,7 @@ Return the URI
 
 ### Delete
 
-1. Get the content URI from the resource data (`content.uri`) and the Content Service Id (`content.csid`)
+1. Get the content URI from the resource data (`content.uri`) and the Content Service Id (`content.id`)
 1. Does the Content Service implement the `DELETE` operation, if not return error
 1. Get the HTTP method defined for the `DELETE` operation (`servers[0].operations.delete.method`)
 1. Get any headers that are defined for the `DELETE` operation (`servers[0].operations.delete.headers`)
@@ -190,9 +190,9 @@ Removes the resource's related content by using the "method" and the URL
 
 There are three configured Content Services, only the `default` one is enabled by default:
 
-| CSid | Description | Operations
+| Id | Description | Operations
 | ---- | ----------- | ----------
-| `mongo` | Default reference Content Service which uses MongoDB to store resource content | `CREATE`: Uses HTTP POST to the URI defined in the `uri` attribute Will include the declared headers
+| `default` | Default reference Content Service which uses MongoDB to store resource content | `CREATE`: Uses HTTP POST to the URI defined in the `uri` attribute Will include the declared headers
 | | | `READ`: Uses HTTP GET with the stored resource `content.uri` attribute. Will include the declared headers
 | | | `REPLACE`: Uses HTTP PUT with the stored resource `content.uri` attribute. Will include the declared headers
 | | | `DELETE`: Uses HTTP DELETE with the stored resource `content.uri` attribute
@@ -200,7 +200,7 @@ There are three configured Content Services, only the `default` one is enabled b
 | | | `READ`: Uses HTTP GET with the stored resource `content.uri` attribute, obtains the content from the external service. Will include the declared headers
 | | | `REPLACE`: Will replace the value of the `content.uri` attribute
 | | | `DELETE`: Will delete the value of the `content.uri` attribute
-| `refurl` | No JSON content is ever provided ... a URI is provided when the resource is created | `CREATE`: Will set the value of the `content.uri` attribute.
+| `ref only` | No JSON content is ever provided ... a URI is provided when the resource is created | `CREATE`: Will set the value of the `content.uri` attribute.
 | | | `READ`: Will read the value of the `content.uri` attribute, and return the URI
 | | | `REPLACE`: Will replace the value of the `content.uri` attribute
 | | | `DELETE`: Will delete the value of the `content.uri` attribute
