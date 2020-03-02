@@ -71,7 +71,7 @@ A **URI** that references the content
 1. The `CREATE` operation, for a provided "uri", supports two configurations for an **action** \
 If **action** is `get` ... the URI is tested, if the response is not a `200:OK`, an error is generated \
 If **action** is `reference` ... no test is performed
-1. Store the URI and the `csid` in the resource record
+1. Store the URI and the `id` in the resource record
 
 Sample "create" POST with URI:
 
@@ -95,7 +95,7 @@ It is assumed that the **action** will be `post`. (mapped to HTTP POST Method) \
 The `uri` attribute (`servers[0].operations.create.uri`) will be used for the create operation \
 Get any headers that are defined (`servers[0].operations.create.headers`) \
 The operation, for storing the JSON data, MUST return the URI in the HTTP Response Header named `Location`
-1. Store the URI (returned from the create operation) and the csid in the resource record
+1. Store the `uri` (returned from the create operation) and the `id` in the resource record
 
 Sample "create" POST with data, default `id` is used:
 
