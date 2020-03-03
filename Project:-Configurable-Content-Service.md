@@ -184,6 +184,34 @@ Removes the resource's related content by using the "method" and the URL
 | `delete` | HTTP DELETE Method | Will use defined headers
 | `reference` | manage URI value only | The URI will not be used to access any external service
 
+### Supported Operations and Actions
+
+The following table covers the allowed combination of **Operations** and **Actions**
+
+| Operations | Actions | Allowed | Description |
+|------------|---------|---------|-------------|
+| `CREATE`  | `post`      | &#x2714; | JSON content (data) is provided. Requires configured `uri`. Saves data @ `uri`.  It is *assumed* a location `uri` will be returned for the new data.  The location `uri` is stored in the Resource entry.
+|           | `get`       | &#x2714; | Only a URI is provided to existing content.  The URI tested with a `HTTP GET` method.  If the content can not be accesses, an error is generated.
+|           | `put`       |          | *Not supported* ... A create must return a Location header with the new URI
+|           | `delete`    |          | *Not supported*  
+|           | `reference` | &#x2714; | Only a URI is provided to existing content.  The URI is stored in the Resource entry, not check is performed.
+| `READ`    | `post`      |          | *Not supported*
+|           | `get`       | &#x2714; | Use the Resource `content.uri` and obtain the JSON content.  return the content.
+|           | `put`       |          | *Not supported*
+|           | `delete`    |          | *Not supported*  
+|           | `reference` | &#x2714; | Return the `content.uri` only.  DO NOT try to obtain related data.
+| `REPLACE` | `post`      |          | *Not supported*
+|           | `get`       |          | *Not supported*
+|           | `put`       | &#x2714; | JSON content (data) and the `content.uri` are provided. A `HTTP PUT` replaces the data in the content service.
+|           | `delete`    |          | *Not supported*
+|           | `reference` | &#x2714; | The `content.uri` value is replaces.
+| `DELETE`  | `post`      |          | *Not supported*
+|           | `get`       |          | *Not supported*
+|           | `put`       |          | *Not supported*
+|           | `delete`    | &#x2714; | The `content.uri` are provided.  A 'HTTP DELETE` removed the data in the content service.
+|           | `reference` | &#x2714; | The `content.uri` value is deleted.
+
+
 ### Example
 
 `content-service.json`
