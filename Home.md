@@ -2,4 +2,4 @@
 
 ## Projects:
 
-* [Configurable Content Server](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Configurable-Content-Server)
+* [Configurable Content Service](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Configurable-Content-Service)
