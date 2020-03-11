@@ -6,7 +6,7 @@ There needs to be an easy way to "evaluate" the UMA capabilities that are provid
 
 A prescriptive process is need to simplify the obtaining an evaluation environment.  We assume the evaluator will have some developer and/or system administration skills.
 
-## The process shall include:
+## The process:
 * reuse existing services
 * build project source code
 * automate configuration
