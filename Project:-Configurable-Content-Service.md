@@ -150,14 +150,13 @@ A JSON file `content-service.json` will contain the configuration of all Content
 | `services[0].description` | Attribute | Details about the service, used by an end-user interface | false
 | `services[0].comment` | Attribute | Any comment related to the service | false
 | `services[0].enabled` | Attribute | Is the service available for use | true
-| `services[0].reference` | Attribute | URL is "reference" only, do not process operations (default: `false`) | false
+| `services[0].content` | Attribute | Dot delimited string of the JSON object that contains the `content` | false
 | `services[0].operations` | Object | Contains available processing operations (see below) | true
-| `services[0].operations.{opid}` | Object | Identifier for the operation | true
-| `services[0].operations.{opid}.action` | Attribute | What should be done with the URL | true
-| `services[0].operations.{opid}.uri` | Attribute | HTTP URL, primarily used for create, POST | true 
-| `services[0].operations.{opid}.headers` | Array | Contains HTTP headers that will be added to the request | false
-| `services[0].operations.{opid}.headers[0].name` | Attribute | Header name | false
-| `services[0].operations.{opid}.headers[0].value` | Attribute | Header value | false
+| `services[0].operations.{id}` | Object | Identifier for the operation | true
+| `services[0].operations.{id}.action` | Attribute | What should be done with the URL | true
+| `services[0].operations.{id}.uri` | Attribute | HTTP URL, primarily used for create, POST | true 
+| `services[0].operations.{id}.headers` | Object | Contains HTTP headers that will be added to the request | false
+| `services[0].operations.{id}.headers.name` | Attribute | Header name, the value is a String | false
 
 ### Operations
 
@@ -168,7 +167,8 @@ Creates / stores new content related to a given resource.  \
 If the method is "post", the returned URL is saved \
 If the method is "get", the URL is derived and then tested, if success (200: OK) then the URL is saved
 - `READ` \
-Obtains the resource's related content by using the "method" and the URL
+Obtains the resource's related content by using the "method" and the URL \
+If you want the `content` to return the *reference* information instead of the actual related JSON data ... add the query parameter `?content=reference`
 - `REPLACE` \
 Replaces the resource's related content by using the "method" and the URL
 - `DELETE` \
@@ -243,36 +243,23 @@ There are three configured Content Services, only the `default` one is enabled b
             "description": "The reference implementation sample Content Service, using MongoDB",
             "comment": "The default Content Service, REST interface to MongoDB",
             "enabled": true,
+            "content": "data",
             "operations": {
                 "create": {
+                    "comment": "Use 'uri' attribute and input 'data' to CREATE external content",
                     "action": "post",
-                    "uri": "https://uma.example.com:443/content-server/rest/content-server/content",
-                    "headers": [ 
-                        {
-                            "name": "Content-Type",
-                            "value": "application/json"
-                        }
-                    ]
+                    "uri": "https://uma.example.com:443/content-server/rest/content-server/content"
                 },
                 "read": {
-                    "action": "get",
-                    "headers": [
-                        {
-                            "name": "Accept",
-                            "value": "application/json"
-                        }
-                    ]
+                    "comment": "Use input 'uri' to READ external content",
+                    "action": "get"
                 },
                 "replace": {
-                    "action": "put",
-                    "headers": [ 
-                        {
-                            "name": "Content-Type",
-                            "value": "application/json"
-                        }
-                    ]
+                    "comment": "Use input 'data' to REPLACE at input 'uri'",
+                    "action": "put"
                 },
                 "delete": {
+                    "comment": "Use input 'uri' to DELETE external content",
                     "action": "delete"
                 }
             }
@@ -282,31 +269,22 @@ There are three configured Content Services, only the `default` one is enabled b
             "label": "FHIR",
             "description": "This is the sample FHIR service",
             "comment": "Example FHIR URL https://fhir.example.com:443/fhir-request/Claim?patient=1234",
-            "enabled": false,
+            "enabled": true,
             "operations": {
                 "create": {
                     "comment": "Test the provided URL, returns error if not 200:OK",
-                    "action": "get",
-                    "headers": [
-                        {
-                            "name": "Accept",
-                            "value": "application/json"
-                        }
-                    ]
+                    "action": "get"
                 },
                 "read": {
-                    "action": "get",
-                    "headers": [
-                        {
-                            "name": "Accept",
-                            "value": "application/json"
-                        }
-                    ]
+                    "comment": "Use input 'uri' to READ external content",
+                    "action": "get"
                 },
                 "replace": {
+                    "comment": "Use input 'uri' to REPLACE the existing 'uri'",
                     "action": "reference"
                 },
                 "delete": {
+                    "comment": "Use input 'uri' to DELETE the existing 'uri'",
                     "action": "reference"
                 }
             }
@@ -314,18 +292,22 @@ There are three configured Content Services, only the `default` one is enabled b
         {
             "id": "refonly",
             "comment": "The URL is only for reference, it is NOT use to manage/access external content",
-            "enabled": false,
+            "enabled": true,
             "operations": {
                 "create": {
+                    "comment": "Use input 'uri' to CREATE a new 'uri'",
                     "action": "reference"
                 },
                 "read": {
+                    "comment": "Use input 'uri' to READ the existing 'uri'",
                     "action": "reference"
                 },
                 "replace": {
+                    "comment": "Use input 'uri' to REPLACE the existing 'uri'",
                     "action": "reference"
                 },
                 "delete": {
+                    "comment": "Use input 'uri' to DELETE the existing 'uri'",
                     "action": "reference"
                 }
             }
