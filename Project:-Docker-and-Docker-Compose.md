@@ -38,9 +38,9 @@ The tables below identifies what containers will be needed
 | Name | Description | Source |
 | ---- | ----------- | ------ | 
 | `MongoDB` | MongoDB database, stores Resource Server credentials and resources. This is used buy the Content Server and the Resource Server | [Docker Hub: MongoDB 3.6.+](https://hub.docker.com/_/mongo) |
-| `Access Manager` | The ForgeRock Access Manager (6.5.x) that provides OAuth 2.0, UMA 2.0 and policy management services.  It is installed as a war file to a Tomcat server | [ Tomcat 8.5.x jdk8 openjdk](https://hub.docker.com/_/tomcat) (not lite) |
-| `Content Server` | Provides a generic service for managing JSON documents from a REST interface.  This is used by the Resource Server to store JSON data related to a resource.  It is installed as a war file to a Tomcat server | [ Tomcat 8.5.x jdk8 openjdk](https://hub.docker.com/_/tomcat) (not lite) |
-| `Resource Server` | Provides interfaces for the management and access to secured resources using the UMA 2.0 protocol. It is installed as a war file to a Tomcat server. | [ Tomcat 8.5.x jdk8 openjdk](https://hub.docker.com/_/tomcat) (not lite) |
+| `Access Manager` | The ForgeRock Access Manager (7.0.x) that provides OAuth 2.0, UMA 2.0 and policy management services.  It is installed as a war file to a Tomcat server | [ Tomcat 9.0.x jdk11 openjdk](https://hub.docker.com/_/tomcat) |
+| `Content Server` | Provides a generic service for managing JSON documents from a REST interface.  This is used by the Resource Server to store JSON data related to a resource.  It is installed as a war file to a Tomcat server | [ Tomcat 9.0.x jdk11 openjdk](https://hub.docker.com/_/tomcat) |
+| `Resource Server` | Provides interfaces for the management and access to secured resources using the UMA 2.0 protocol. It is installed as a war file to a Tomcat server. | [ Tomcat 9.0.x jdk11 openjdk](https://hub.docker.com/_/tomcat) |
 
 ### Orchestration
 
