@@ -7,6 +7,8 @@ This procedure can be explicitly invoked to illustration the PAT creation proces
 
 The Resource Server (RS) submits a request [http POST] to the Authorization Server (AS) to obtain the PAT.  The access token (PAT) request must include credentials for the Resource Owner ... this is done by using a "grant type".  This implementation will use the "authorization_code" grant type. Note: The AM product documentation uses the "password" grant type which requires the user name and password in the request.  The Resource Server (RS) does not know about (and should not) the Resource Owner (RO) username and password.  This implementation will obtain an "authorization code", for the Resource Owner (RO) which will be used to get an access token.
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/sequence_ro_acquire_pat.png)
+
 # The sequence:
 
 * Resource Owner (RO) accesses an interface, the Resource Owner Application (ROA)
