@@ -1,4 +1,6 @@
-Some UMA operations, mostly one related to the Resource Owner (RO), require the use of a Protection API Token (PAT).  The PAT is just an OAuth 2 access token with a scope of "uma_protection" and it establishes a three-way relationship between the Resource Owner (RO), the Resource Server (RS) and the Authorization Server (AS).
+# The process:
+
+Some UMA operations, mostly ones related to the Resource Owner (RO), require the use of a Protection API Token (PAT).  The PAT is just an OAuth 2 access token with a scope of "uma_protection" and it establishes a three-way relationship between the Resource Owner (RO), the Resource Server (RS) and the Authorization Server (AS).
 
 The PAT is created for a given RO + RS + AS and should be persisted to support future UMA operations.  The Resource Server (RS) will persist PAT within its internal data store.  The Resource Server (RS) will get or create a PAT as necessary to support UMA operations.
 This procedure can be explicitly invoked to illustration the PAT creation process or this process will be implicitly invoked when an UMA operation determines that a PAT is required. 
