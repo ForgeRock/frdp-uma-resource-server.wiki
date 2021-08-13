@@ -13,29 +13,29 @@ The Resource Server (RS) submits a request [http POST] to the Authorization Serv
 * The Identity Gateway (IG) is proxying requests to the Resource Server (RS) and perform the following tasks
   * Validate the authenticated user (RO)
   * Set headers:
-    * username
-    * am_sso_token
+    * `username`
+    * `am_sso_token`
   * Forward request to Resource Server (RS)
 * Resource Server (RS) determines that a PAT is needed ... for the given RO + AS + RS
   * Get data about the Resource Server (RS)
-    * OAuth 2 client_id and client_secret
+    * OAuth 2 `client_id` and `client_secret`
   * Get data about the Authorization Server (AS)
     * URI endpoints
 * Need an "authorization code" for the authenticated Resource Owner (RO)
-  * Use the SSO header cookie to access the AM /oauth2/authorization endpoint
-    * set response_type to "code"
-    * set scope = "uma_protection"
-* Get PAT ... Submit a POST request to the Authorization Server (AS) /oauth2/access_token
+  * Use the SSO header cookie to access the AM `/oauth2/authorization` endpoint
+    * set `response_type` to "code"
+    * set `scope` = "uma_protection"
+* Get PAT ... Submit a POST request to the Authorization Server (AS) `/oauth2/access_token`
   * Provide the following information:
-    * grant_type = authorization_code
-    * code = "the authorization code"
-    * client_id = RS oauth2 client id
-    * client_secret = RS oauth2 client secret
+    * `grant_type` = authorization_code
+    * `code` = "the authorization code"
+    * `client_id` = RS oauth2 client id
+    * `client_secret` = RS oauth2 client secret
   * The response includes the following data:
-    * access_token (the PAT)
-    * refresh_token
-    * scope
-    * token_type (Bearer)
-    * expires_in
+    * `access_token` (the PAT)
+    * `refresh_token`
+    * `scope`
+    * `token_type` (Bearer)
+    * `expires_in`
 * Save the PAT (token response data) to the RS internal Credential data store
 * The PAT is associated to the Resource Owner (RO)
