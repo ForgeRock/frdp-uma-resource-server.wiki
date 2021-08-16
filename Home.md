@@ -16,7 +16,7 @@
   * [All In One (Create, Register, Share, Content)](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Sequence:-RO:-All-In-One)
   * [Access Request (approve / deny)](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Sequence:-RO:-Access-Request)
 * Requesting Party
-  * Discover Resources
-  * Get Resource (Client Application)
-  * Get Resource (Client Proxy)
-  * Request Resource
+  * [Discover Resources](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Sequence:-RqP:-Discover-Resource)
+  * [Get Resource (Client Application)](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Sequence:-RqP:-Get-Resource-(Client))
+  * [Get Resource (Client Proxy)](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Sequence:-RqP:-Get-Resource-(Proxy))
+  * [Request Resource](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Sequence:-RqP:-Request-Resource)
