@@ -7,11 +7,11 @@ The Resource Owner (RO) can review pending requests and either "approve" or "den
 # The Sequence
 
 * Resource Owner (RO) must be authenticated with the Authorization Server (AS)
-  * This can be done prior to accessing the Resource Owner Application (ROA) with SSO Session or via an explicit login process
+  * This can be done prior to accessing the Resource Owner Application (ROA) with a SSO session or via an explicit login process
 * The Resource Owner Application (ROA) gets a list of pending requests.
   * The Resource Server (RS) gets the list from the Authorization Server (AS)
 * The Resource Owner Application (ROA) obtains pending request details
-  * The Resource Server  (RS) gets the request details from the Authorization Server (AS)
-  * The Resource Owner Application (ROA) submits the "approve" or "deny" action
-    * The Resource Server (RS) submits the action to the Authorization Server (AS)
+  * The Resource Server (RS) gets the request details from the Authorization Server (AS)
+* The Resource Owner Application (ROA) submits the "approve" or "deny" action
+  * The Resource Server (RS) submits the action to the Authorization Server (AS)
   * Status information is returned and the interface is updated.
