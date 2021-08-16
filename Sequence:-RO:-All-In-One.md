@@ -10,13 +10,9 @@ This sequence covers the process related to a Resource Owner (RO) that creates a
 
 * Resource Owner (RO) must be authenticated with the Authorization Server (AS)
   * This can be done prior to accessing the Resource Owner Application (ROA) with SSO Session or via an explicit login process
-* Resource Owner Application (ROA) issues a POST request to the Resource Server (RS) /manage/resources interface to create / register / set policy to the resource
+* Resource Owner Application (ROA) issues a POST request to the Resource Server (RS) `/manage/resources` interface to create / register / set policy and create content for the resource
   * The request contains required and optional attributes that are used to perform operations.
-  * The Resource Server (RS) issues request to the Content Server (CS) to save the actual data /a content.  The returned URI to the created resource is saved as the URI attribute.
-* The Identity Gateway (IG) intercepts the request
-  * Validates the user
-  * Sets Headers: username, am_sso_token
-* Resource Server (RS) create resource and set meta data:
+* Resource Server (RS) creates the resource and set meta data:
 * Content Server (CS)
   * Store content (JSON) and return content id
 * Resource Server (RS):
