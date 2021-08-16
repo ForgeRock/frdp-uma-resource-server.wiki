@@ -8,7 +8,7 @@
 ## Sequence Diagrams:
 
 * Resource Owner
-  * Acquire Protection API Token (PAT)
+  * [Acquire Protection API Token (PAT)]()
   * Create Resource
   * Register Resource
   * Apply Policy (Share)
