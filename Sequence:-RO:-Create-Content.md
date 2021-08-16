@@ -8,6 +8,9 @@ This sequence covers the process related to a Resource Owner (RO) that creates t
 
 # The sequence:
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/ro/create_content.png)
+
+
 * Resource Owner (RO) must be authenticated with the Authorization Server (AS)
   * This can be done prior to accessing the Resource Owner Application (ROA) with SSO Session or via an explicit login process
 * Resource Owner Application (ROA) is used to initiate a "create" process for a given content / document.
