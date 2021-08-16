@@ -6,6 +6,9 @@ This Reference Implementation uses an external Content Server (CS) to manage act
 
 # The sequence:
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/ro/register_resource.png)
+
+
 This sequence covers the process related to a Resource Owner (RO) that registers an existing resource.
 
 * Resource Owner (RO) must be authenticated with the Authorization Server (AS)
