@@ -14,9 +14,6 @@ This sequence covers the process related to a **Resource Owner** (RO) that creat
 * Resource Owner Application (ROA) issues a POST request to the Resource Server (RS) `/manage/resources` interface to create the resource
   * The request contains required and optional attributes that are used to perform operations.
   * The Resource Server (RS) validates the RO user session via the SSO session token.
-* The Identity Gateway (IG) validates the Resource Owner (RO) 
-  * Sets Headers: `username`, `am_sso_token`
-  * Forwards the request to the Resource Server (RS)
 * Resource Server (RS) creates the resource's meta data
   * The resource meta data sets the state to "private" and discoverable to "false".  The state and discoverable attributes are used support Requesting Party (RqP) operations.
 * Resource Owner Application (ROA) receives response from create operation
