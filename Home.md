@@ -15,5 +15,5 @@
   * Create Content
   * All (Create, Register, Share, Content)
   * Apply Policy
-  * Access Request
+  * Access Request (approve / deny)
 * Requesting Party
