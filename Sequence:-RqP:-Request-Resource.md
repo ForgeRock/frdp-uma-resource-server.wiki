@@ -6,6 +6,9 @@ This scenario assumes that the Resource Owner (RO) has previously created a reso
 
 # The Sequence
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/request_resource.png)
+
+
 The Requesting Party (RqP) must obtain the "shareable link" to submit a request.  The RqP might may have been forwarded a "shareable link" from another RqP or it was obtained through a "Resource Discovery" mechanism.
 
 1. The Requesting Party (RqP) authenticates with the Authorization Server (AS) and has a Single-Sign-On (SSO) session
