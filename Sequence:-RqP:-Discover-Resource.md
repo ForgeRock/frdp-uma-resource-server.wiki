@@ -9,6 +9,9 @@ A Resource Owner (RO) may have resources where by "the existence" may expose pri
 
 # The Sequence
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/discover_resource.png)
+
+
 * The Requesting Party (RqP) access the Client Application (CA).
 * The Client Application (CA) submits a request to the Resource Server (RS) asking for resources related to the Resource Owner (RO).  A request could be for all "discoverable" resources or for those "discoverable" resources that have a specific "name" or "type":
   * `GET /share/owners/{ownerId}/resources`
