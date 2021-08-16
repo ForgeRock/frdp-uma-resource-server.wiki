@@ -10,6 +10,9 @@ This scenario uses a UMA Client Proxy to "off load" the UMA dialog between the R
 
 # The Sequence
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/get_resource_proxy.png)
+
+
 1. The Resource Owner (RO) obtains a "Resource Id" that contains access information to the resource and the allowed scopes. The RO delivers the "Resource Id" (and scopes) to the Requesting Party (RqP).
 1. The Requesting Party (RqP) accesses a Client Application (CA), which is used to access the resource. The RqP enters the "Resource Id" (and scopes) into the CA. The CA submits a request to the RqP Client Proxy Identity Gateway (CPIG) for the resource with the scopes.
 1. The RqP Client Proxy Identity Gateway (CPIG) determines that a Requesting Party Token (RPT) is needed. A request is submitted using the Resource Id and scopes.
