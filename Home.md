@@ -11,9 +11,8 @@
   * Acquire Protection API Token (PAT)
   * Create Resource
   * Register Resource
-  * Share Resource
+  * Apply Policy (Share)
   * Create Content
   * All (Create, Register, Share, Content)
-  * Apply Policy
   * Access Request (approve / deny)
 * Requesting Party
