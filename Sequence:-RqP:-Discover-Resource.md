@@ -9,7 +9,7 @@ A Resource Owner (RO) may have resources where by "the existence" may expose pri
 
 # The Sequence
 
-![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/discover_resource.png)
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/discover_resources.png)
 
 
 * The Requesting Party (RqP) access the Client Application (CA).
