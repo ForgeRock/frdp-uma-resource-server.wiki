@@ -10,7 +10,6 @@ A Resource Owner (RO) may have resources where by "the existence" may expose pri
 # The Sequence
 
 * The Requesting Party (RqP) access the Client Application (CA).
-* The Identity Gateway (IG) is a proxy for the Resource Server (RS).
 * The Client Application (CA) submits a request to the Resource Server (RS) asking for resources related to the Resource Owner (RO).  A request could be for all "discoverable" resources or for those "discoverable" resources that have a specific "name" or "type":
   * `GET /share/owners/{ownerId}/resources`
   * `GET /share/owners/{ownerId}/resources?name={name}`
