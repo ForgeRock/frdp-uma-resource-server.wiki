@@ -14,22 +14,16 @@ The Resource Server (RS) submits a request [http POST] to the Authorization Serv
 * Resource Owner (RO) accesses an interface, the Resource Owner Application (ROA)
   * If not authenticated, redirect user to authenticate with Authorization Server (AS)
   * RO invokes an "action" (register resource, apply policy) that will require a PAT
-* The Identity Gateway (IG) is proxying requests to the Resource Server (RS) and perform the following tasks
-  * Validate the authenticated user (RO)
-  * Set headers:
-    * `username`
-    * `am_sso_token`
-  * Forward request to Resource Server (RS)
 * Resource Server (RS) determines that a PAT is needed ... for the given RO + AS + RS
   * Get data about the Resource Server (RS)
     * OAuth 2 `client_id` and `client_secret`
   * Get data about the Authorization Server (AS)
     * URI endpoints
 * Need an "authorization code" for the authenticated Resource Owner (RO)
-  * Use the SSO header cookie to access the AM `/oauth2/authorization` endpoint
+  * Use the SSO header cookie to access the ForgeRock Access Manager `/am/oauth2/authorization` endpoint
     * set `response_type` to "code"
     * set `scope` = "uma_protection"
-* Get PAT ... Submit a POST request to the Authorization Server (AS) `/oauth2/access_token`
+* Get PAT ... Submit a POST request to the Authorization Server (AS) `/am/oauth2/access_token`
   * Provide the following information:
     * `grant_type` = authorization_code
     * `code` = "the authorization code"
