@@ -16,3 +16,6 @@
   * All (Create, Register, Share, Content)
   * Access Request (approve / deny)
 * Requesting Party
+  * Discover Resources
+  * Get Shared Resources
+  * Request Resource
