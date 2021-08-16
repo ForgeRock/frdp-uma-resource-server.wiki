@@ -8,7 +8,7 @@ The Resource Server (RS) submits a request to the Authorization Server (AS) to o
 
 # The sequence:
 
-![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/sequence_ro_acquire_pat.png)
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/ro/acquire_pat.png)
 
 * Resource Owner (RO) accesses an interface, the Resource Owner Application (ROA)
   * If not authenticated, redirect user to authenticate with Authorization Server (AS)
