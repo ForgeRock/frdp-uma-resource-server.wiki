@@ -13,9 +13,6 @@ This sequence covers the process related to a Resource Owner (RO) that registers
 * Resource Owner Application (ROA) issues a POST request to the Resource Server (RS) /manage/resources/{id}/register interface to register the resource
   * The request contains required and optional attributes that are used to perform operations.
   * The existing resource's meta data is read
-* The Identity Gateway
-  * Validate the user
-  * Set Headers: username, am_sso_token
 * Resource Server (RS) performs the UMA resource registration process
   * The registration process requires a Protection API Token (PAT).  The PAT represents a authorization trust between the Resource Owner (RO), Resource Server (RS) and the Authorization Server (AS). See the Resource Owner: Acquire PAT sequence diagram for details.
   * Perform POST operation to the Authorization Server (AS), using the PAT, to register the resource.  The registration process defines the "name", "type","icon_uri" and allowed scopes.  An Authorization Server (AS) identifier is return along with a URI for an interface to manage the resource.
