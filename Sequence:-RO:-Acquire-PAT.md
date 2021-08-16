@@ -1,11 +1,10 @@
 # The process:
 
-Some UMA operations, mostly ones related to the Resource Owner (RO), require the use of a Protection API Token (PAT).  The PAT is just an OAuth 2 access token with a scope of "uma_protection" and it establishes a three-way relationship between the Resource Owner (RO), the Resource Server (RS) and the Authorization Server (AS).
+Some UMA operations, mostly ones related to the Resource Owner (RO), require the use of a Protection API Token (PAT).  The PAT is an OAuth 2 access token with a scope of `uma_protection` and it establishes a three-way relationship between the Resource Owner (RO), the Resource Server (RS) and the Authorization Server (AS).
 
-The PAT is created for a given RO + RS + AS and should be persisted to support future UMA operations.  The Resource Server (RS) will persist PAT within its internal data store.  The Resource Server (RS) will get or create a PAT as necessary to support UMA operations.
-This procedure can be explicitly invoked to illustration the PAT creation process or this process will be implicitly invoked when an UMA operation determines that a PAT is required. 
+The PAT is created for a given RO + RS + AS and should be persisted to support future UMA operations.  The Resource Server (RS) will persist the PAT within its internal data store.  The Resource Server (RS) will get or create a PAT as necessary to support UMA operations. This procedure can be explicitly invoked to illustration the PAT creation process or this process will be implicitly invoked when an UMA operation determines that a PAT is required. 
 
-The Resource Server (RS) submits a request [http POST] to the Authorization Server (AS) to obtain the PAT.  The access token (PAT) request must include credentials for the Resource Owner ... this is done by using a "grant type".  This implementation will use the "authorization_code" grant type. Note: The AM product documentation uses the "password" grant type which requires the user name and password in the request.  The Resource Server (RS) does not know about (and should not) the Resource Owner (RO) username and password.  This implementation will obtain an "authorization code", for the Resource Owner (RO) which will be used to get an access token.
+The Resource Server (RS) submits a request to the Authorization Server (AS) to obtain the PAT.  The access token (PAT) request must include credentials for the Resource Owner ... this is done by using a "grant type".  This implementation will use the `authorization_code` grant type. 
 
 # The sequence:
 
