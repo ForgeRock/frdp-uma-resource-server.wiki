@@ -13,7 +13,7 @@
   * Register Resource
   * Apply Policy (Share)
   * Create Content
-  * All (Create, Register, Share, Content)
+  * All In One (Create, Register, Share, Content)
   * Access Request (approve / deny)
 * Requesting Party
   * Discover Resources
