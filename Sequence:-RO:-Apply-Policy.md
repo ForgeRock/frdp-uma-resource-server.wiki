@@ -6,6 +6,9 @@ This Reference Implementation uses an external Content Server (CS) to manage act
 
 ## The Sequence
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/ro/apply_policy.png)
+
+
 * Resource Owner (RO) must be authenticated with the Authorization Server (AS)
   * This can be done prior to accessing the Resource Owner Application (ROA) with SSO Session or via an explicit login process
 * Resource Owner Application (ROA) issues a PUT request  `/manage/resources/{id}/policy` to set policy on the resource
