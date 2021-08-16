@@ -8,6 +8,8 @@ This sequence covers the process related to a Resource Owner (RO) that creates a
 
 # The sequence:
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/ro/all_in_one.png)
+
 * Resource Owner (RO) must be authenticated with the Authorization Server (AS)
   * This can be done prior to accessing the Resource Owner Application (ROA) with SSO Session or via an explicit login process
 * Resource Owner Application (ROA) issues a POST request to the Resource Server (RS) `/manage/resources` interface to create / register / set policy and create content for the resource
