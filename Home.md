@@ -14,5 +14,6 @@
   * Share Resource
   * Create Content
   * All (Create, Register, Share, Content)
+  * Apply Policy
   * Access Request
 * Requesting Party
