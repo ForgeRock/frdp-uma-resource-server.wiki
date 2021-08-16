@@ -6,6 +6,9 @@ The Resource Owner (RO) can review pending requests and either "approve" or "den
 
 # The Sequence
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/ro/access_request.png)
+
+
 * Resource Owner (RO) must be authenticated with the Authorization Server (AS)
   * This can be done prior to accessing the Resource Owner Application (ROA) with a SSO session or via an explicit login process
 * The Resource Owner Application (ROA) gets a list of pending requests.
