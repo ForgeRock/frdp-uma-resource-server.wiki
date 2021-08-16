@@ -1,6 +1,6 @@
 # NOTICE
 
-The User Managed Access (UMA) specification does not support a mechanism for the Requesting Party (RqP) to list the resources for a given Resource Owner (RO).  UMA assumes that the RO provides the RqP with specific information to access a given resource.  This scenario provides a "value add" feature of the Resource Server (RS), the ability to "discover" resources related to a RO.
+The User Managed Access (UMA) specification does not support a mechanism for the Requesting Party (RqP) to list the resources for a given Resource Owner (RO).  UMA assumes that the RO provides the RqP with specific information to access a given resource.  This scenario provides a **"value add"** feature of the Resource Server (RS), the ability to "discover" resources related to a RO.
 Background:
 
 # The Process
