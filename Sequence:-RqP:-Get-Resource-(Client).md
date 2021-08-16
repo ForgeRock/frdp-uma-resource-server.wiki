@@ -8,6 +8,9 @@ This scenario also assumes that the Requesting Party (RqP) is an existing user k
 
 # The Sequence
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/get_resource_client.png)
+
+
 1. The Resource Owner (RO) obtains a "shareable link" that contains access information to the resource and the allowed scopes. The RO delivers the "shareable link" to the Requesting Party (RqP).
 1. The Requesting Party (RqP) accesses a Client Application (CA), which is used to access the resource. The RqP enters the "shareable link" into the CA. The CA submits a request to the Resource Server (RS) for the resource with the scopes. (Note: the CA does not provide a Requesting Party Token).
 1. The Resource Server (RS) gets the "meta data" for the resource. The Protection API Token (PAT) credential record key is stored in the "meta data". 
