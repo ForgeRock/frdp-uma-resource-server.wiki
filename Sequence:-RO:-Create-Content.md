@@ -13,13 +13,10 @@ This sequence covers the process related to a Resource Owner (RO) that creates t
 * Resource Owner Application (ROA) is used to initiate a "create" process for a given content / document.
   * Resource Owner Application (ROA) issues a PUT request to the Resource Server (RS) `/manage/resources/{id}/content` interface to create the content
   * The request contains required and optional attributes that are used to perform operations.
-* The Identity Gateway (IG) validates the Resource Owner (RO)
-  * set Headers: `username`, `am_sso_token`
 * The Resource Server (RS) submits (POST) the content to the Content Server (CS).
-* The Content Server (CS) is protected by an "proxy account"
-* The content is saved to the Content Server (CS) and a URI is returned.
-* Resource Server (RS) creates / updates the resource's meta data
-* The resource meta data sets the state to "private" and discoverable to "false". 
+  * The content is saved to the Content Server (CS) and a URI is returned.
+* Resource Server (RS) updates the resource's meta data
+  * The resource meta data sets the state to "private" and discoverable to "false". 
   * The state and discoverable attributes are used support Requesting Party (RqP) operations.
 * Resource Owner Application (ROA) receives response from create operation
 * The interface is updated with the created resource
