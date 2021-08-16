@@ -17,5 +17,5 @@
   * Access Request (approve / deny)
 * Requesting Party
   * Discover Resources
-  * Get Shared Resources
+  * Get Resources (Client Application)
   * Request Resource
