@@ -13,8 +13,10 @@ This sequence covers the process related to a Resource Owner (RO) that creates a
 * Resource Owner Application (ROA) issues a POST request to the Resource Server (RS) `/manage/resources` interface to create / register / set policy and create content for the resource
   * The request contains required and optional attributes that are used to perform operations.
 * Resource Server (RS) creates the resource and set meta data:
+  * The user is validated
+  * The initial resource records is created, setting meta data
 * Content Server (CS)
-  * Store content (JSON) and return content id
+  * If the request contains `content` (JSON), it is saved and the content id is returned
 * Resource Server (RS):
   * The registration process requires a Protection API Token (PAT).  The PAT represents a authorization trust between the Resource Owner (RO), Resource Server (RS) and the Authorization Server (AS). See the Resource Owner: Acquire PAT sequence diagram for details.
   * Perform POST operation to the Authorization Server (AS), using the PAT, to register the resource.  The registration process defines the "name", "type","icon_uri" and allowed scopes.  An Authorization Server (AS) identifier is return along with a URI for an interface to manage the resource.
