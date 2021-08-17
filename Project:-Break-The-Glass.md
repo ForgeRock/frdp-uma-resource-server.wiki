@@ -63,25 +63,32 @@ The "custom" non-standard UMA steps are bold and highlighted.
 ### Impact:
 
 Pro:
-uses built-in UMA audit mechanism, viewable in IDM / AM OOTB interfaces
-still uses the standard RqP UMA resource flow
-RO can view / manage automated access
+
+* uses built-in UMA audit mechanism, viewable in ForgeRock product interfaces
+* still uses the standard RqP UMA resource flow
+* RO can view / manage automated access
+
 Con:
-The resource will have extra policies added for each RqP that activates the "BTG" process
-User might want to remove the "BTG" RqP policies that are no longer needed
-Implementation:
-RS:
-add feature to check request for "btg" scope
-add feature to check resource for "btg" scope
-add feature to check for RqP in BTG group (in the resource access)
-add functionality to update resource's policy for the RqP
-update response to handle "BTG" condition and return resource / meta data instead of a Permission Ticket
-CA:
-the basic functionality would should not need to be changed 
-need to add user interface to invoke the "BTG" action
-optional:
-trigger higher level of authentication when "btg" scope is used.
-Option 3: Resource Server direct access / UMA bypass
+
+* The resource will have extra policies added for each RqP that activates the "BTG" process
+* User might want to remove the "BTG" RqP policies that are no longer needed
+
+### Implementation:
+
+* RS:
+  * add feature to check request for "btg" scope
+  * add feature to check resource for "btg" scope
+  * add feature to check for RqP in BTG group (in the resource access)
+  * add functionality to update resource's policy for the RqP
+  * update response to handle "BTG" condition and return resource / meta data instead of a Permission Ticket
+* CA:
+  * the basic functionality would should not need to be changed 
+  * need to add user interface to invoke the "BTG" action
+  * optional:
+  * trigger higher level of authentication when "btg" scope is used.
+
+## 3: Resource Server direct access / UMA bypass
+
 This design proves direct access to a resource, bypassing the UMA protocol flow, when a request meets the "Break The Glass" criteria.  It involves the RS checking the for the following to be true:
 Resource has the "btg" scope
 Request contains the "btg" scope
