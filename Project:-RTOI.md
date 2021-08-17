@@ -19,7 +19,7 @@ The Resource Owner (RO) may not know:
 * The external / public identifier for the resource
 * What application(s) the Requesting Party (RqP) will use (to access the resource)
 
-## Scenarios:
+## Scenarios
 
 The following scenarios describe how the resource information can be communicated from the Resource Owner (RO) to the Requesting Party (RqP).
 
@@ -49,3 +49,33 @@ At run-time, the Resource Owner (RO) chooses to share a resource and searches / 
 
 ` RO -> ROA -> RqP -> email -> Org -> CA URI`
 
+## Information
+
+The "information" will include an identifier for the resource.  The "information" may include scopes that apply to the resource, for the given Requesting Party (RqP).  The transferred "information" does not include who the Resource Owner (RO) is and does not include who the Requesting Party (RqP) is.
+
+* The identifier MUST be unique and obfuscated as to not indicate inferences to the resource's type, title, name or content.
+  * The identifier may follow the UUID format: 123e4567-e89b-12d3-a456-426655440000
+  * The identifier may be different than the "primary key" in the Resource Servers (RS) data store
+* The scopes are a collection of "operations" or "actions" that the Requesting Party (RqP) can perform against the resource. Scopes may changed at any time, by the Resource Owner (RO), and may not match the scopes provided during a given RTOI.
+
+The identifier and scopes can be formatted, structured, encoded to support the specific requirements of a give transportation solution.
+
+## Client Application
+
+The Requesting Party (RqP) must use a registered Client Application (CA) to access a resource.  A Requesting Party (RqP) may use multiple Client Applications (CA).  example: A doctor (RqP) may need to use an application unique to the patients (RO) insurance organization.  If the Resource Owner Application (ROA) can determine which Client Application (CA) will be used, the transferred information could contain data (sharable link URL) which would enable the Requesting Party (RqP) to easily access the resource.
+
+### Option 1: Authorization Server / Resource Server
+
+All of the authorized Client Applications(CA) are known by the Authorization Server (AS) as OAuth 2.0 clients.  
+
+The Resource Source (RS) could be extended to obtain Client Application (CA) data.  The Resource Server (RS) could expose an interface (REST) to share Client Application (CA) data with Resource Owner Applications (ROA).  The Resource Owner Application (ROA) could enable the Resource Owner (RO) to choose a Client Application (CA) that the Requesting Party (RqP) will use.  After selecting a Client Application (CA), a URI would be generated that can be shared with the Requesting Party (RqP).
+
+### Option 2: Resource Owner Application
+
+The Resource Owner Application (ROA) could be configured to store a collection of known Client Applications (CA).  The Resource Owner (RO) would select the Client Application (CA) when the resource is being shared.  
+
+Instead of requiring the Resource Owner (RO) to select the Client Application (CA), the Resource Type could be leveraged and associate each one to a specific Client Application (CA).  The Resource Owner Application (ROA) meta data would need to be updated and maintained to the associated Client Application (CA) data.
+
+This solution would require on-going maintenance to track changes to Client Applications (CA).
+
+## Transportation options
