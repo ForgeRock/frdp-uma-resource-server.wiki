@@ -7,6 +7,7 @@
 * [Docker and Docker-Compose](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Docker-and-Docker-Compose)
 * [Break The Glass](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Break-The-Glass)
 * [Client Control](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project-:-Client-Control)
+* [Scope Transfer Of Information](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-STOI)
 
 ## Sequence Diagrams:
 
