@@ -22,6 +22,8 @@ The following scope `categories` apply to all use case:
 
 ## What
 
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/scope_relationship.png)
+
 ### Types
 
 Each resource has a type.  Types should be pre-defined and have a meaningful name.  Each type shall have an associated set of scopes.  These are the template scopes.
