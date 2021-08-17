@@ -41,7 +41,7 @@ A "well know" resolver service (simple web site) could be used.  The Resource O
 
 The Resource Owner Application (ROA), or a service it uses, could derive the proper URI to the intended Requesting Party (RqP).  The proper URI is a sharable link to an application that the Requesting Party (RqP) should already have access to and the application is configured with the Authorization Server (AS) as a valid OAuth client.
 
-When the Client Application (CA) is "on-boarded", it would be registered as a OAuth client with the Authorization Server (AS).  The Client Application (CA) would be associated with an Organization and could be stored as a managed object in the Identity Manager (IdM).  The Client Application (CA) would have a URI attribute which indicates how to access the application.
+When the Client Application (CA) is "on-boarded", it would be registered as a OAuth client with the Authorization Server (AS).  The Client Application (CA) would be associated with an Organization.  The Client Application (CA) would have a URI attribute which indicates how to access the application.
 
 The Requesting Party (RqP) will ultimately need to be provisioned to the Authorization Server (AS) to access the resource.  The Requesting Party (RqP) is "on-boarded" through the Identity Manager (IdM) and a relationship would be established with one or more Organizations via the email attribute.
 
