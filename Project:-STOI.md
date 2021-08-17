@@ -1,4 +1,4 @@
-# Resource Transfer Of Information (RTOI)
+# Scope Transfer Of Information (RTOI)
 
 ## Why
 
