@@ -117,20 +117,25 @@ Assuming all of the above are conditions are true ... the RS will skip all remai
 ### Impact:
 
 Pro:
-The CA gets the resource from the initial request (normally a Permission Ticket would be returned)
-The resource's policy does not need to be automatically modified
+
+* The CA gets the resource from the initial request (normally a Permission Ticket would be returned)
+* The resource's policy does not need to be automatically modified
+
 Con:
-Bypasses UMA / AM access request mechanism, thus no use of default audit
-Requires extra / custom audit mechanism
-Implementation:
-RS:
-add feature to check request for "btg" scope
-add feature to check resource for "btg" scope
-add feature to check for RqP in BTG group (in the resource access)
-add feature to return content when normal UMA flow is bypassed
-CA:
-the basic functionality would should not need to be changed 
-need to add user interface to invoke the "BTG" action
-optional:
-trigger higher level of authentication when "btg" scope is used.
+
+* Bypasses UMA / AM access request mechanism, thus no use of default audit
+* Requires extra / custom audit mechanism
+
+### Implementation:
+
+* RS:
+  * add feature to check request for "btg" scope
+  * add feature to check resource for "btg" scope
+  * add feature to check for RqP in BTG group (in the resource access)
+  * add feature to return content when normal UMA flow is bypassed
+* CA:
+  * the basic functionality would should not need to be changed 
+  * need to add user interface to invoke the "BTG" action
+  * optional:
+    * trigger higher level of authentication when "btg" scope is used.
 
