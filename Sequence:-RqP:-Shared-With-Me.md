@@ -8,3 +8,6 @@ A Requesting Party (RqP) wants to find resources that are currently being "share
 
 # The Sequence
 
+
+![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/shared_with_me.png)
+
