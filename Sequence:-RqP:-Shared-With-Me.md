@@ -4,5 +4,7 @@ The User Managed Access (UMA) specification does not support a mechanism for the
 
 # The Process
 
+A Requesting Party (RqP) wants to find resources that are currently being "shared with" them.  A list of shared resources is provided.  The Requesting Party(RqP) can use the list of information to issue a UMA access request for a given resource.
+
 # The Sequence
 
