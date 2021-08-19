@@ -8,6 +8,15 @@ A Requesting Party (RqP) wants to find resources that are currently being "share
 
 # The Sequence
 
-
 ![](https://github.com/ForgeRock/frdp-uma-resource-server/blob/master/images/puml/sequence/rqp/shared_with_me.png)
 
+* Requesting Party (RqP):
+  * Authenticate to the Authorization Server (AS)
+  * Submit request to Resource Server (RS) for resources that are "Shared With Me" 
+* Resource Server (RS):
+  * Submit request to the Authorization Server (AS) for resources that are shared with the user (RqP)
+* Authorization Server (AS):
+  * Returns list of registered resources
+* Resource Server (RS):
+  * Obtains resource meta data related to the registered resource
+  * Returns an array of resources
