@@ -23,10 +23,10 @@ This scenario uses a UMA Client Proxy to "off load" the UMA dialog between the R
     1. The "Permission Ticket" and information about the AS is returned to Resource Server Identity Gateway (RSIG).
     1. The "permission Ticket" and information about the AS is returned to RqP Client Proxy Identity Gateway (CPIG).
 1. A "Claim Token" is required to validate the Client Application (CA), in this case the Client Proxy Identity Gateway (CPIG) and Requesting Party (RqP) with the Authorization Server (AS). The OAuth "authorization code" flow is used to obtain the "Claim Token"
-    1. Using the sso session token, submit request to Authorization Server (AS) using .../oauth2/authorize end-point.  An "Authorization Code" is returned.
-    1. Using the "Authorization Code", submit request to Authorization Server (AS) using .../oauth2/access_token end-point. The "Claim Token" is returned.
+    1. Using the sso session token, submit request to Authorization Server (AS) using `.../oauth2/authorize` end-point.  An "Authorization Code" is returned.
+    1. Using the "Authorization Code", submit request to Authorization Server (AS) using `.../oauth2/access_token` end-point. The "Claim Token" is returned.
 1. Now that the Client Proxy has a valid "Permission Ticket" and "Claim Token", the Requesting Party Token (RPT) can be requested. 
-    1. The CPIG submits a request [ POST /openam/oauth2/access_token ] to the Authorization Server (AS) for the RPT. 
+    1. The CPIG submits a request `POST /openam/oauth2/access_token` to the Authorization Server (AS) for the RPT. 
     1. The request MUST include the "Permission Ticket" and the "Claims Token". 
     1. The AS returns the RPT to the CPIG.
 1. The Client Proxy Identity Gateway (CPIG) makes a second request for the resource, to the Resource Server (RS) using the Requesting Party Token (RPT) and scopes.
