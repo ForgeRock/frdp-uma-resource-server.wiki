@@ -9,8 +9,8 @@ There may be situations where it would be appropriate to have a "well known" URI
 
 The Resource Owner and/or the Requesting Party might want to reference a resource with a friendly / predictable URI pattern ...
 
-- `http://FQDN/uma-rs/rest/manage/resources/taxes/2021/q1-filling`
-- `http://FQDN/uma-rs/rest/share/resources/taxes/2021/q1-filling/?scopes=meta+print`
+- `http://FQDN/uma-rs/rest/manage/path/taxes/2021/q1-filling`
+- `http://FQDN/uma-rs/rest/share/path/taxes/2021/q1-filling/?scopes=meta+print`
 
 ## How
 
