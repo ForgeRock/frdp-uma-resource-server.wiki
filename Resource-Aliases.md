@@ -47,6 +47,11 @@ Example:
    "alias": "Alice/taxes/2021/q1-filling",
    "resource": "17a899c4-46c9-4ca8-9184-46953d24f503"
 }
+...
+{
+   "alias": "fhir/Patient/16687",
+   "resource": "bbeb9b75-2f63-460e-b906-92d729a901f7"
+}
 ```
 
 
