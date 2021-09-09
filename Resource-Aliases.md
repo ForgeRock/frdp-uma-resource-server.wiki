@@ -21,8 +21,27 @@ Resource `alias` maps would be maintained in a persistent data store.
 ## What
 
 
-**Proposed Alias Map**
+**Proposed Alias Configurations**
 
+The table below describes possible combinations of mapping an "alias" to a "resource":
+
+| **Type** | **Description** |
+| -----|-------------|
+| One-2-One | One relative URI path (alias) maps to a single UUID (resource) |
+| One-2-Many | One relative URI path (alias) maps to multiple UUIDs (resources) |
+| Many-2-One | Multiple relative URI paths (aliases) map to a single UUID (resource) |
+| Many-2-Many | Multiple relative URI paths (aliases) map to multiple UUIDs (resources) |
+
+### One-2-One
+
+Syntax:
+```
+{
+   "alias": "RELATIVE_URI_PATH",
+   "resource": "RESOURCE_UUID"
+}
+```
+Example:
 ```
 {
    "alias": "taxes/2021/q1-filling",
