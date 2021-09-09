@@ -20,6 +20,12 @@ Resource `alias` maps would be maintained in a persistent data store.
 
 ## What
 
+**Requirements**
+
+- Any valid relative URI could be used for the `alias`.  
+- The `alias` must be unique within a given Resource Server.  
+- The resource must exist before the `alias` can be created.
+- If the resource is deleted, the `alias` will be deleted.
 
 **Proposed Alias Configurations**
 
@@ -33,6 +39,8 @@ The table below describes possible combinations of mapping an "alias" to a "reso
 | Many-2-Many | Multiple relative URI paths (aliases) map to multiple UUIDs (resources) |
 
 ### One-2-One
+
+A single valid URI is associated to a single resource UUID.
 
 Syntax:
 ```
