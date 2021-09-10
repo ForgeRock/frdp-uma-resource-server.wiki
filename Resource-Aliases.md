@@ -52,7 +52,7 @@ A single valid URI (alias) is associated to a single UUID (resource).
 
 A single valid URI (alias) is associated to multiple UUIDs (resources).  Operations against a give `alias` will apply to all associated UUIDs.
 
-|   | Alias | Resource | Description |
+|   | Alias | Resources | Description |
 |---|-------|----------|-------------|
 | Syntax | `RELATIVE_URI_PATH` | `RESOURCE_UUID_1`,`RESOURCE_UUID_x` | |
 | Example | `Alice/taxes/2021` | `17a899c4-46c9-4ca8-9184-46953d24f503`, `239bb78a-3490-aa4b-725c-72601ef210ae` | All tax documents for Alice's tax year 2021 |
@@ -62,7 +62,7 @@ A single valid URI (alias) is associated to multiple UUIDs (resources).  Operati
 
 Multiple URIs (aliases) can be associated to a single UUID (resource).
 
-|   | Alias | Resource | Description |
+|   | Aliases | Resource | Description |
 |---|-------|----------|-------------|
 | Syntax | `RELATIVE_URI_PATH_1`, `RELATIVE_URI_PATH_x` | `RESOURCE_UUID` | 
 | Example | `products/widget/docs/userguide/1.2.3`, `products/widget/docs/userguide/latest` | `239bb78a-3490-aa4b-725c-72601ef210ae` | Be able to reference a specific UUID (resource) with a URI (alias) that uses an absolute version or a URI (alias) that specifies the "latest" version.
@@ -71,30 +71,7 @@ Multiple URIs (aliases) can be associated to a single UUID (resource).
 
 Multiple URIs (aliases) can be associated to a multiple UUIDs (resources).
 
-- Syntax:
-```
-{
-   "aliases": [
-      "RELATIVE_URI_PATH_1",
-      "RELATIVE_URI_PATH_x"
-   ],
-   "resources": [
-      "RESOURCE_UUID_1",
-      "RESOURCE_UUID_x"
-   ]
-}
-```
-- Example:
-  - Be able to reference a collection of UUIDs (resources) with a URI (alias) that reference a specific year or a URI (alias) that references the "current" year.
-```
-{
-   "aliases": [
-      "Alice/medical/records/current_year",
-      "Alice/medical/records/2021"
-   ],
-   "resources": [
-      "239bb78a-3490-aa4b-725c-72601ef210ae",
-      "17a899c4-46c9-4ca8-9184-46953d24f503"
-   ]
-}
-```
+|   | Aliases | Resources | Description |
+|---|-------|----------|-------------|
+| Syntax | `RELATIVE_URI_PATH_1`, `RELATIVE_URI_PATH_x` | `RESOURCE_UUID_1`, `RESOURCE_UUID_x` |
+| Example | `Alice/medical/records/current_year`, `Alice/medical/records/2021` | `239bb78a-3490-aa4b-725c-72601ef210ae`, `17a899c4-46c9-4ca8-9184-46953d24f503` | Be able to reference a collection of UUIDs (resources) with a URI (alias) that reference a specific year or a URI (alias) that references the "current" year.
