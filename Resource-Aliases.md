@@ -40,26 +40,47 @@ The table below describes possible combinations of mapping an "alias" to a "reso
 
 ### One-2-One
 
-A single valid URI is associated to a single resource UUID.
+A single valid URI (alias) is associated to a single UUID (resource).
 
-Syntax:
+- Syntax:
 ```
 {
    "alias": "RELATIVE_URI_PATH",
    "resource": "RESOURCE_UUID"
 }
 ```
-Example:
+- Example:
+  - 2021 Quarter 1 filling tax document for Alice
+
 ```
 {
    "alias": "Alice/taxes/2021/q1-filling",
    "resource": "17a899c4-46c9-4ca8-9184-46953d24f503"
 }
-...
-{
-   "alias": "fhir/Patient/16687",
-   "resource": "bbeb9b75-2f63-460e-b906-92d729a901f7"
-}
 ```
 
+### One-2-Many
 
+A single valid URI (alias) is associated to multiple UUIDs (resources).  Operations against a give `alias` will apply to all associated UUIDs.
+
+- Syntax:
+```
+{
+   "alias": "RELATIVE_URI_PATH",
+   "resources": [ 
+      "RESOURCE_UUID_1", 
+      "RESOURCE_UUID_x"
+   ]
+}
+```
+- Example:
+  - All tax documents for Alice's tax year 2021
+```
+{
+   "alias": "Alice/taxes/2021",
+   "resources": [
+      "17a899c4-46c9-4ca8-9184-46953d24f503",
+      "239bb78a-3490-aa4b-725c-72601ef210ae"
+   ]
+}
+```
