@@ -62,27 +62,10 @@ A single valid URI (alias) is associated to multiple UUIDs (resources).  Operati
 
 Multiple URIs (aliases) can be associated to a single UUID (resource).
 
-- Syntax:
-```
-{
-   "aliases": [
-      "RELATIVE_URI_PATH_1",
-      "RELATIVE_URI_PATH_x"
-   ],
-   "resource": "RESOURCE_UUID"
-}
-```
-- Example:
-  - Be able to reference a specific UUID (resource) with a URI (alias) that uses an absolute version or a URI (alias) that specifies the "latest" version.
-```
-{
-   "aliases": [
-      "products/widget/documentation/userguide/1.2.3",
-      "products/widget/documentation/userguide/latest"
-   ],
-   "resource": "239bb78a-3490-aa4b-725c-72601ef210ae"
-}
-```
+|   | Alias | Resource | Description |
+|---|-------|----------|-------------|
+| Syntax | `RELATIVE_URI_PATH_1`, `RELATIVE_URI_PATH_x` | `RESOURCE_UUID` | 
+| Example | `products/widget/docs/userguide/1.2.3`, `products/widget/docs/userguide/latest` | `239bb78a-3490-aa4b-725c-72601ef210ae` | Be able to reference a specific UUID (resource) with a URI (alias) that uses an absolute version or a URI (alias) that specifies the "latest" version.
 
 ### Many-2-Many
 
