@@ -18,14 +18,14 @@ Implement a dynamic alternate "end point" that would be managed by the Resource 
 
 Resource `alias` maps would be maintained in a persistent data store.
 
-## What
-
 **Requirements**
 
 - Any valid relative URI could be used for the `alias`.  
 - The `alias` must be unique within a given Resource Server.  
 - The resource must exist before the `alias` can be created.
 - If the resource is deleted, the `alias` will be deleted.
+
+## What
 
 **Proposed Alias Configurations**
 
