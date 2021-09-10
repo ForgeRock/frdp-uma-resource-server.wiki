@@ -9,8 +9,8 @@ There may be situations where it would be appropriate to have a "well known" URI
 
 The Resource Owner and/or the Requesting Party might want to reference a resource with a friendly / predictable URI pattern ...
 
-- `http://FQDN/uma-rs/rest/manage/path/alice/taxes/2021/q1-filling`
-- `http://FQDN/uma-rs/rest/share/path/alice/taxes/2021/q1-filling/?scopes=meta+print`
+- `http://FQDN/uma-rs/rest/manage/path/alice/taxes/2021/q1-filing`
+- `http://FQDN/uma-rs/rest/share/path/alice/taxes/2021/q1-filing/?scopes=meta+print`
 
 ## How
 
@@ -45,7 +45,7 @@ A single valid URI (alias) is associated to a single UUID (resource).
 |   | Alias | Resource | Description |
 |---|-------|----------|-------------|
 | Syntax | `RELATIVE_URI_PATH` | `RESOURCE_UUID` | |
-| Example | `Alice/taxes/2021/q1-filling` | `17a899c4-46c9-4ca8-9184-46953d24f503` | 2021 Quarter 1 filling tax document for Alice |
+| Example | `Alice/taxes/2021/q1-filing` | `17a899c4-46c9-4ca8-9184-46953d24f503` | 2021 Quarter 1 filling tax document for Alice |
 
 
 ### One-2-Many
