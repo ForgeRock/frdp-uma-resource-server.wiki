@@ -75,3 +75,17 @@ Multiple URIs (aliases) can be associated to a multiple UUIDs (resources).
 |---|-------|----------|-------------|
 | Syntax | `RELATIVE_URI_PATH_1`, `RELATIVE_URI_PATH_x` | `RESOURCE_UUID_1`, `RESOURCE_UUID_x` |
 | Example | `Alice/medical/records/current_year`, `Alice/medical/records/2021` | `239bb78a-3490-aa4b-725c-72601ef210ae`, `17a899c4-46c9-4ca8-9184-46953d24f503` | Be able to reference a collection of UUIDs (resources) with a URI (alias) that reference a specific year or a URI (alias) that references the "current" year.
+
+----
+### Design
+
+Extend the `resource` JSON structure:
+
+```
+{
+    "meta": { },
+    "content": { },
+    "register": { },
+    "aliases" : [ "Alice/medical/records/current_year", "Alice/medical/records/2021" ]
+}
+```
