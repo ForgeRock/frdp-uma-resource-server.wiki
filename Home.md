@@ -6,7 +6,7 @@
 * [Configurable Content Service](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Configurable-Content-Service)
 * [Docker and Docker-Compose](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Docker-and-Docker-Compose)
 * [Break The Glass](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Break-The-Glass)
-* [Client Control](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project-:-Client-Control)
+* [Client Control](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Client-Control)
 * [Resource Transfer Of Information (RTOI)](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-RTOI)
 * [Scope Transfer Of Information (STOI)](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-STOI)
 * [Resource Aliases](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Resource-Aliases)
