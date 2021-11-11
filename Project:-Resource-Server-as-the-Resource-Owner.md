@@ -41,6 +41,19 @@ Current Resource Server document for a `resource`:
 
 ```
 {
+    "uid": "...",
+    "data": {
+      "owner": "...",
+      "access": "private | registered | shared",
+      "meta": {
+        "name": "...",
+        "description": ""
+      },
+      "content": "...",
+      "register": "..."
+    },
+    "timestamps": {
+    }
 }
 ```
 
