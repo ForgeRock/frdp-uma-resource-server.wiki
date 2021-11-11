@@ -44,18 +44,9 @@ Current Resource Server document for a `resource`:
     "uid": "...",
     "data": {
       "owner": "...",
-      "access": "private | registered | shared",
-      "meta": {
-        "name": "...",
-        "type": "...",
-        "label": "...",
-        "description": "...",
-        "discoverable": true | false
-      },
-      "content": {
-        "id": "default",
-        "data": { ... }
-      },
+      "access": "...",
+      "meta": { ... },
+      "content": { ... },
       "register": "..."
     },
     "timestamps": {
@@ -67,5 +58,18 @@ Proposed Resource Server document for a `resource`:
 
 ```
 {
-}
-```
+    "uid": "...",
+    "data": {
+      "owner": {
+        "type": "person | service",
+        "id": "...",
+        "effective": [ "..." ]
+      },
+      "access": "...",
+      "meta": { ... },
+      "content": { ... },
+      "register": "..."
+    },
+    "timestamps": {
+    }
+}```
