@@ -4,4 +4,10 @@ An organization may have resources that are not "owned" by a specific / unique (
 
 # How
 
+The Resource Server (RS) would be the "owner" of the resources.
+
+* A Service Account Resource Owner (SARO) would be exclusively used by the Resource Server (RS)
+* The SARO would authenticate to the Authorization Server (AS) and generate / manage a UMA PAT
+* Resource life-cycle operations (create, register, update, share, delete) would be performed by the SARO
+
 # What
