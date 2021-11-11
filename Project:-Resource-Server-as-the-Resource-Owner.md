@@ -16,5 +16,7 @@ The Resource Server (RS)
 The Authorization Server (AS)
 
 * Resources would be registered / owned by the Resource Owner Service Account (ROSA)
+* Policies are managed by the Resource Owner Service Account (ROSA)
 
 # What
+
