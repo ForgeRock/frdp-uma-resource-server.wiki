@@ -37,4 +37,16 @@ The project involves the following enhancements / features
 
 ## Resource Server 
 
+Current Resource Server document for a `resource`:
 
+```
+{
+}
+```
+
+Proposed Resource Server document for a `resource`:
+
+```
+{
+}
+```
