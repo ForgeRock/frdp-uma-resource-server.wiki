@@ -20,17 +20,19 @@ The Authorization Server (AS)
 
 # What
 
-This project would provide the following capabilities:
+This project would have the following changes / features:
 
-* A Resource Owner Service Account (ROSA) would be used by the Resource Server to manage resources.  Credentials for the Resource Owner Service Account (ROSA) are accessible by the Resource Server.  Multiple Resource Owner Service Accounts could be used.  
-* The Authorization Server (AS) would have resources that are registered by the Resource Owner Service Account (ROSA).
+* A Resource Owner Service Account (ROSA) would be used by the Resource Server to manage resources.  
+  * Credentials for the Resource Owner Service Account (ROSA) are accessible by the Resource Server.
+  * Multiple Resource Owner Service Accounts could be used.  
+* Authorization Server (AS) resources are registered by the Resource Owner Service Account (ROSA).
 * The Resource Server's metadata, for resources, would be enhanced:
-  * Support the "actual" UMA Resource Owner (used to register a resource)
+  * Redefine the "owner" as the "UMA" Resource Owner (used for UMA and Policy operations), could be a "real" user or ROSA
+  * If ROSA is used for the "owner", all operations are performed by the Resource Server (without need for real human interaction)
   * Define an "effective" Resource Owner.  This value can be changed and can be multi-valued
 
-
-
 ----
+
 The project involves the following enhancements / features
 
 ## Resource Server 
