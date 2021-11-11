@@ -52,7 +52,10 @@ Current Resource Server document for a `resource`:
         "description": "...",
         "discoverable": true | false
       },
-      "content": "...",
+      "content": {
+        "id": "default",
+        "data": { ... }
+      },
       "register": "..."
     },
     "timestamps": {
