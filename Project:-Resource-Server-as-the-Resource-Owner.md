@@ -47,7 +47,10 @@ Current Resource Server document for a `resource`:
       "access": "private | registered | shared",
       "meta": {
         "name": "...",
-        "description": ""
+        "type": "...",
+        "label": "...",
+        "description": "...",
+        "discoverable": true | false
       },
       "content": "...",
       "register": "..."
