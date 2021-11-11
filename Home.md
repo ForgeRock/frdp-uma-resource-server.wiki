@@ -11,6 +11,7 @@
 * [Scope Transfer Of Information (STOI)](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-STOI)
 * [Resource Aliases](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Resource-Aliases)
 * [PAT Scanner](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-PAT-Scanner)
+* [Resource Server as the Resource Owner](https://github.com/ForgeRock/frdp-uma-resource-server/wiki/Project:-Resource-Server-as-the-Resource-Owner)
 
 ## Sequence Diagrams:
 
