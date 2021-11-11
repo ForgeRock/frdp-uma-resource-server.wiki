@@ -37,6 +37,15 @@ The project involves the following enhancements / features
 
 ## Resource Server 
 
+### Resource `owner`:
+
+The resources `owner` would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
+
+| Name | Type | Description | Example 
+|-------|-------|--------------|---------
+| `type` | String | The type indicates if the "owner" is a human person or a service account | "person" or "service"
+| `id` | String | A value that defines the resource owner, either human or service | "bjensen" or "ro_sa"
+
 Current Resource Server document for a `resource`:
 
 ```
