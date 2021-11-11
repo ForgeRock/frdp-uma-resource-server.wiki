@@ -20,3 +20,5 @@ The Authorization Server (AS)
 
 # What
 
+The project involves the following enhancements / features
+
