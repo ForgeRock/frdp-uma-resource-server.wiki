@@ -12,6 +12,7 @@ The Resource Server (RS)
 * The ROSA would create and maintain Authorization Server (AS) policies ... ForgeRock Access Manager
 * The meta data could maintain information about a "real" owner of a resource
 * Configuration could be extended to support ROSA capabilities
+* Each resource can use either a "human" owner or a service account owner
 
 The Authorization Server (AS)
 
@@ -27,9 +28,15 @@ This project would have the following changes / features:
   * Multiple Resource Owner Service Accounts could be used.  
 * Authorization Server (AS) resources are registered by the Resource Owner Service Account (ROSA).
 * The Resource Server's metadata, for resources, would be enhanced:
-  * Redefine the "owner" as the "UMA" Resource Owner (used for UMA and Policy operations), could be a "real" user or ROSA
+  * Redefine the meaning of "owner" as the "UMA" Resource Owner (used for UMA and Policy operations), could be a "real" user or ROSA
   * If ROSA is used for the "owner", all operations are performed by the Resource Server (without need for real human interaction)
   * Define an "effective" Resource Owner.  This value can be changed and can be multi-valued
+
+|Pros|Cons|
+|----|----|
+| Management of the PAT can be completely controlled by the Resource Server | Authorization Server does not know who the "effective" owner is
+| The "effective" owner can be easily changed | Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces, ForgeRock Access Manager
+| There can be more than one "effective" owner |
 
 ----
 
@@ -37,7 +44,7 @@ The project involves the following enhancements / features
 
 ## Resource Server 
 
-### owner:
+### Resource document `owner` change:
 
 The resource's `owner` would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
 
@@ -85,5 +92,8 @@ Proposed Resource Server document for a `resource`:
 }
 ```
 
-### Resource `owner` option 2:
+### Configuration of service accounts:
+
+The Resource Server would use a JSON file to configure Resource Owner Service Accounts (ROSA).  Each account would define allowed Service Accounts that could be used to manage the life-cycle of resources.
+
 
