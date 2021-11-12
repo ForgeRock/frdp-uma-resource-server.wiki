@@ -96,4 +96,18 @@ Proposed Resource Server document for a `resource`:
 
 The Resource Server would use a JSON file to configure Resource Owner Service Accounts (ROSA).  Each account would define allowed Service Accounts that could be used to manage the life-cycle of resources.
 
+A new `service-accounts.json` file would be created:
+
+```
+{
+  "rosa1": {
+    "comment": "Resource Owner Service Account One"
+    "id": "umarosa1"
+  },
+  "orgsa1": {
+    "comment": "Service Account for an organization"
+    "id": "orgserviceaccount"
+  }
+}
+```
 
