@@ -37,7 +37,7 @@ The project involves the following enhancements / features
 
 ## Resource Server 
 
-### Resource `owner`:
+### Resource `owner` option 1:
 
 The resources `owner` would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
 
@@ -83,3 +83,6 @@ Proposed Resource Server document for a `resource`:
     "timestamps": {
     }
 }```
+
+### Resource `owner` option 2:
+
