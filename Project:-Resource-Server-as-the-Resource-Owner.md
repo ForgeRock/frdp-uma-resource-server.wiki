@@ -43,8 +43,9 @@ The resources `owner` would be changed from a String attribute to an object.  Th
 
 | Name | Type | Description | Example 
 |-------|-------|--------------|---------
-| `type` | String | The type indicates if the "owner" is a human person or a service account | "person" or "service"
-| `id` | String | A value that defines the resource owner, either human or service | "bjensen" or "ro_sa"
+| `type` | String | The type indicates if the UMA / policy "owner" is a human person or a service account | `person` or `service`
+| `id` | String | The UMA / policy resource owner value, either human or service | `bjensen` or `ro_sa`
+| `effective` | Array | A collection of Strings that represent the "current" owner(s) of the resource | `[ "bjensen", "dcrane" ]`
 
 Current Resource Server document for a `resource`:
 
