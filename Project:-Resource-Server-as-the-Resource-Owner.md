@@ -37,9 +37,9 @@ The project involves the following enhancements / features
 
 ## Resource Server 
 
-### Resource `owner` option 1:
+### owner:
 
-The resources `owner` would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
+The resource's `owner` would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
 
 | Name | Type | Description | Example 
 |-------|-------|--------------|---------
