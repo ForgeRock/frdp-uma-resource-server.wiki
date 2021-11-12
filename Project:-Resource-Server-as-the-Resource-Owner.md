@@ -82,7 +82,8 @@ Proposed Resource Server document for a `resource`:
     },
     "timestamps": {
     }
-}```
+}
+```
 
 ### Resource `owner` option 2:
 
