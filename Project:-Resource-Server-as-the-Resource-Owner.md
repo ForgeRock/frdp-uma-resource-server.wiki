@@ -61,6 +61,8 @@ Owner `type` values have the following meaning:
 | `person` | Human User | A person that can authenticate with the Authorization Server
 | `service` | Org / System User | An account that can represent an organization / department
 
+The documents stored in the `resources` collection will need to be updated to support these features.
+
 Current Resource Server document for a `resource`:
 
 ```
