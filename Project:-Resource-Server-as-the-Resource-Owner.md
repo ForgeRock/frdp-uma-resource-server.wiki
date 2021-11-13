@@ -54,6 +54,13 @@ The resource's `owner` would be changed from a String attribute to an object.  T
 | `id` | String | The UMA / policy resource owner value, either human or service | `bjensen` or `ro_sa`
 | `effective` | Array | A collection of Strings that represent the "current" owner(s) of the resource | `[ "bjensen", "dcrane" ]`
 
+Owner `type` values have the following meaning:
+
+| Type | Description | Meaning
+| ---- | ----------- | ----------
+| `person` | Human User | A person that can authenticate with the Authorization Server
+| `service` | Org / System User | An account that can represent an organization / department
+
 Current Resource Server document for a `resource`:
 
 ```
@@ -110,4 +117,4 @@ A new `service-accounts.json` file would be created:
   }
 }
 ```
-
+Service Accounts are authenticated by using matching `id` data from the `credential` collection.
