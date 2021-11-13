@@ -19,6 +19,14 @@ The Authorization Server (AS)
 * Resources would be registered / owned by the Resource Owner Service Account (ROSA)
 * Policies are managed by the Resource Owner Service Account (ROSA)
 
+Configuration options
+
+* System wide setting that either enables one of the following
+  * Resources will use the authenticated user as the "owner" with type set to `person`
+  * Resources will use a defined service account with type set to `service`
+* Provide an API option to set the owner as a `person` or `service` type on a per resource basis
+* Implement a policy system that sets owner type to `service` based on meta data of the resource
+
 # What
 
 This project would have the following changes / features:
