@@ -21,7 +21,7 @@ An organization may have resources that are not "owned" by a specific / unique (
 
 **Configuration options**
 
-Implementing a solution could be done by; setting a system wide option that would effect all resources, providing a means (API) where the owner type could be set on a per resource basis, a policy driven system to determine if the owner should be a human or service account.
+Implementing a solution could be done by setting a system wide option that would effect all resources, providing a means (API) where the owner type could be set on a per resource basis, a policy driven system to determine if the owner should be a human or service account.
 
 * System wide setting that either enables one of the following:
   * Resources will use the authenticated user as the "owner" with `type` set to `person` (current implementation)
@@ -31,12 +31,17 @@ Implementing a solution could be done by; setting a system wide option that woul
 
 # What
 
+Two ways that this project could be implemented:
+
+1. Support existing model where the authenticated end-user, to the RS, registers the resource to the Authorization Server ... and, enable the use of a Resource Owner Service Account (ROSA) to register resources to the Authorization Server.
+1. Only use a Resource Owner Service Account (ROSA) to register all resource with the Authorization Server, of behave of the "effective" owner(s).
+
 This project would have the following changes / features:
 
 * A Resource Owner Service Account (ROSA) would be used by the Resource Server to manage resources.  
   * Credentials for the Resource Owner Service Account (ROSA) are accessible by the Resource Server.
-  * Multiple Resource Owner Service Accounts could be used.  
-* Authorization Server (AS) resources are registered by the Resource Owner Service Account (ROSA).
+  * Different Resource Owner Service Accounts could be used.  
+* Authorization Server (AS) resources would be registered by the Resource Owner Service Account (ROSA).
 * The Resource Server's metadata, for resources, would be enhanced:
   * Redefine the meaning of "owner" as the "UMA" Resource Owner (used for UMA and Policy operations), could be a "real" user or ROSA
   * If ROSA is used for the "owner", all operations are performed by the Resource Server (without need for real human interaction)
@@ -47,6 +52,7 @@ This project would have the following changes / features:
 | Management of the PAT can be completely controlled by the Resource Server | Authorization Server does not know who the "effective" owner is
 | The "effective" owner can be easily changed | Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
 | There can be more than one "effective" owner |
+| The "effective" owner could use other means to authenticate to the Resource Server |
 
 ----
 
@@ -110,6 +116,9 @@ _Proposed_ Resource Server document for a `resource`:
     }
 }
 ```
+
+The above _proposed_ example resource record uses a `type` attribute in the `owner` record.  This would not be needed if an implementation exclusively uses a Resource Owner Service Account (ROSA) for all operations and resources.
+
 
 ### Configuration of service accounts:
 
