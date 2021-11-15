@@ -73,7 +73,7 @@ Owner `type` values have the following meaning:
 
 The documents stored in the `resources` collection will need to be updated to support these features.
 
-Current Resource Server document for a `resource`:
+_Current_ Resource Server document for a `resource`:
 
 ```
 {
@@ -90,7 +90,7 @@ Current Resource Server document for a `resource`:
 }
 ```
 
-Proposed Resource Server document for a `resource`:
+_Proposed_ Resource Server document for a `resource`:
 
 ```
 {
