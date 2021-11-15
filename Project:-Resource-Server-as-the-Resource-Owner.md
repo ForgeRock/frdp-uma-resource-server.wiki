@@ -1,6 +1,6 @@
 # Why
 
-An organization may have resources that are not "owned" by a specific / unique (human) owner.  The resources are "owned" by the organization.
+An organization may have resources that are not "owned" by a specific / unique (human) owner.  The resources are "owned" by the organization.  There may be a need to change the owner of a resource.  A resource needs to have more than one owner.
 
 # How
 
