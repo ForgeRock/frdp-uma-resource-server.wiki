@@ -10,7 +10,7 @@ The Resource Server (RS)
 * Resource life-cycle operations (create, register, update, share, delete) would be performed by the ROSA
 * The ROSA would authenticate to the Authorization Server (AS) and generate / manage a UMA PAT
 * The ROSA would create and maintain Authorization Server (AS) policies ... ForgeRock Access Manager
-* The meta data could maintain information about a "real" owner of a resource
+* The meta data could maintain information about a "real" owner ("effective" owner) of a resource
 * Configuration could be extended to support ROSA capabilities
 * Each resource can use either a "human" owner or a service account owner
 
