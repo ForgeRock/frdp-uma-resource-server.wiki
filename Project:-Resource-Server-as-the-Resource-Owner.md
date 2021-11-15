@@ -50,12 +50,18 @@ This project would have the following changes / features:
   * If ROSA is used for the "owner", all operations are performed by the Resource Server (without need for real human interaction)
   * Define an "effective" Resource Owner.  This value can be changed and can be multi-valued
 
-|Pros|Cons|
-|----|----|
-| Management of the PAT can be completely controlled by the Resource Server | Authorization Server does not know who the "effective" owner is
-| The "effective" owner can be easily changed | Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
-| There can be more than one "effective" owner |
-| The "effective" owner could use other means to authenticate to the Resource Server |
+The use of a Resource Owner Service Account (ROSA) to manage the life-cycle of resources has the following "pros" and "cons":
+
+* **Pros:**
+  * Management of the PAT can be completely controlled by the Resource Server
+  * The "effective" owner can be easily changed
+  * There can be more than one "effective" owner
+  * The "effective" owner could use other means to authenticate to the Resource Server
+* **Cons:**
+  * Authorization Server does not know who the "effective" owner is
+  * Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
+  * From the Authorization Server (AS), a (human) resource owner would not have visibility about resources across different Resource Servers
+
 
 ----
 
