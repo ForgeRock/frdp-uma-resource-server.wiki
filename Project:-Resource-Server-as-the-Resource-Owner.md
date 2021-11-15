@@ -4,7 +4,7 @@ An organization may have resources that are not "owned" by a specific / unique (
 
 # How
 
-The Resource Server (RS)
+**The Resource Server (RS)**
 
 * A Resource Owner Service Account (ROSA) would be exclusively used by the Resource Server (RS)
 * Resource life-cycle operations (create, register, update, share, delete) would be performed by the ROSA
@@ -14,16 +14,18 @@ The Resource Server (RS)
 * Configuration could be extended to support ROSA capabilities
 * Each resource can use either a "human" owner or a service account owner
 
-The Authorization Server (AS)
+**The Authorization Server (AS)**
 
 * Resources would be registered / owned by the Resource Owner Service Account (ROSA)
 * Policies are managed by the Resource Owner Service Account (ROSA)
 
-Configuration options
+**Configuration options**
 
-* System wide setting that either enables one of the following
-  * Resources will use the authenticated user as the "owner" with type set to `person`
-  * Resources will use a defined service account with type set to `service`
+Implementing a solution could be done by; setting a system wide option that would effect all resources, providing a means (API) where the owner type could be set on a per resource basis, a policy driven system to determine if the owner should be a human or service account.
+
+* System wide setting that either enables one of the following:
+  * Resources will use the authenticated user as the "owner" with `type` set to `person` (current implementation)
+  * Resources will use a defined service account with `type` set to `service`
 * Provide an API option to set the owner as a `person` or `service` type on a per resource basis
 * Implement a policy system that sets owner type to `service` based on meta data of the resource
 
