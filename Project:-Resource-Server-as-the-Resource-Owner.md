@@ -45,7 +45,7 @@ This project would have the following changes / features:
 |Pros|Cons|
 |----|----|
 | Management of the PAT can be completely controlled by the Resource Server | Authorization Server does not know who the "effective" owner is
-| The "effective" owner can be easily changed | Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces, ForgeRock Access Manager
+| The "effective" owner can be easily changed | Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
 | There can be more than one "effective" owner |
 
 ----
