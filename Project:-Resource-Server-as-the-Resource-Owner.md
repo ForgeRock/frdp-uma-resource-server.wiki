@@ -17,7 +17,7 @@
 * The meta data could maintain information about a "real" owner ("effective" owner) of a resource
 * Configuration could be extended to support ROSA capabilities
 * Each resource can use either a "human" owner or a service account owner
-* Extend the `manage` API to support "effective" owners (changing, adding, removing)
+* Extend the `manage` API to support the management of "effective" owners (changing, adding, removing)
 
 **The Authorization Server (AS)**
 
