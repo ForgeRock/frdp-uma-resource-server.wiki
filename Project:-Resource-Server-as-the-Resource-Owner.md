@@ -4,6 +4,7 @@
 * The resources are "owned" by the organization.  
 * There may be a need to change the owner of a resource.  
 * A resource needs to have more than one owner.
+* Complexity of managing tokens (PAT).
 
 # How
 
