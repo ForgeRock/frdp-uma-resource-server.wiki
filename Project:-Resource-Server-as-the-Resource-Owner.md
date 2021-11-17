@@ -127,6 +127,18 @@ _Proposed_ Resource Server document for a `resource`:
     "timestamps": {
     }
 }
+
+"effective": [
+{
+   "id":"bsmith",
+   "primary": true,
+   "actions": [ "create_policy", .... ]
+},
+{
+   "id":"msmith",
+   "action": [ "read_policy" ]
+}
+]
 ```
 
 The above _proposed_ example resource record uses a `type` attribute in the `owner` record.  This would not be needed if an implementation exclusively uses a Resource Owner Service Account (ROSA) for all operations and resources.
