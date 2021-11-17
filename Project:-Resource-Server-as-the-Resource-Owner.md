@@ -58,6 +58,7 @@ The use of a Resource Owner Service Account (ROSA) to manage the life-cycle of r
   * The "effective" owner can be easily changed
   * There can be more than one "effective" owner
   * The "effective" owner could use other means to authenticate to the Resource Server
+  * Ability to create policy "on behalf" of another user.
 * **Cons:**
   * Authorization Server does not know who the "effective" owner is
   * Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
