@@ -39,7 +39,7 @@ Implementing a solution could be done by setting a system wide option that would
 
 Two ways that this project could be implemented:
 
-1. Support existing model where the authenticated end-user, to the RS, registers the resource to the Authorization Server ... and, enable the use of a Resource Owner Service Account (ROSA) to register resources to the Authorization Server.
+1. Support the existing model where the authenticated end-user, to the RS, registers the resource to the Authorization Server ... and, enable the use of a Resource Owner Service Account (ROSA) to register resources to the Authorization Server.
 1. Only use a Resource Owner Service Account (ROSA) to register all resource with the Authorization Server, of behave of the "effective" owner(s).
 
 This project would have the following changes / features:
@@ -172,3 +172,7 @@ A new `service-accounts.json` file would be created:
 }
 ```
 Service Accounts are authenticated by using matching `id` data from the `credential` collection.
+
+### API to manage the effective owners
+
+
