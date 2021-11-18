@@ -37,6 +37,15 @@ Implementing a solution could be done by setting a system wide option that would
 
 # What
 
+## Definitions:
+
+| Term | Quantity | Description |
+| ---- | -------- | ----------- |
+| Owner | | Abstract concept of an owner.  Maybe a human user or a service / proxy account.  Has a means to be authenticated.
+| Registered Owner | 1 | An `owner` that is used to register a UMA resource.  Is authenticated by the Authorization Server (AS)
+| Effective Owner | 1 or more | An `owner` that is associated with a resource, only in the Resource Server (RS). 
+| Primary Owner | 1 | The first `owner` in an ordered collection of Effective Owners.
+
 Two ways that this project could be implemented:
 
 1. Support the existing model where the authenticated end-user, to the RS, registers the resource to the Authorization Server ... and, enable the use of a Resource Owner Service Account (ROSA) to register resources to the Authorization Server.
