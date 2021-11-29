@@ -38,7 +38,13 @@ Implementing a solution could be done by setting a system wide option that would
 ## Phased development
 
 * Change MongoDB document format, change `owner` from attribute (String) to an object.  No change in functionality
-* Implement configuration of Resource Owner Service Account (ROSA) 
+* Implement configuration of Resource Owner Service Account (ROSA)
+  * Global support "all or nothing" / "on or off"
+  * Configuration of the service account
+  * Resource life-cycle: create, register, policy, update, delete
+  * Discovery, getting resources that are "discoverable" for a given owner
+  * Shared-With-Me, Requesting Party being able to access that have already been shared to them
+  * Request management, failed access attempts generated "access requests", need to be approved by the owner
 * Enable use of either "person" or "service" account globally
 * Allow use of either type on a per resource basis
 * Implement setting of "alternate" owners 
