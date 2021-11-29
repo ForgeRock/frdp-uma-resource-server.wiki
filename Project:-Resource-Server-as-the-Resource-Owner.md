@@ -19,7 +19,7 @@
 * Each resource can use either a "human" owner or a service account owner
 * Extend the `manage` API to support the management of "effective" owners (changing, adding, removing)
 
-##. The Authorization Server (AS)
+## The Authorization Server (AS)
 
 * Resources would be registered / owned by the Resource Owner Service Account (ROSA)
 * Policies are managed by the Resource Owner Service Account (ROSA)
