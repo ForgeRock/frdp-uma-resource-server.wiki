@@ -220,23 +220,23 @@ The above _proposed_ example resource record uses a `type` attribute in the `own
 
 ### Configuration of service accounts:
 
-The Resource Server would use a JSON file to configure Resource Owner Service Accounts (ROSA).  Each account would define allowed Service Accounts that could be used to manage the life-cycle of resources.
+The Resource Server has an existing JSON file, `resource-server.json`. Will extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials:
 
-A new `service-accounts.json` file would be created:
+Updated `resource-server.json`:
 
 ```
 {
-  "rosa1": {
-    "comment": "Resource Owner Service Account One"
-    "id": "umarosa1"
+  "rs": {
+    ...,
+    "owner": {
+      "mode": "service",
+      "id": "rosa",
+      "password": "password"
+    }
   },
-  "orgsa1": {
-    "comment": "Service Account for an organization"
-    "id": "orgserviceaccount"
-  }
+  ...
 }
 ```
-Service Accounts are authenticated by using matching `id` data from the `credential` collection.
 
 ### API to manage the effective owners
 
