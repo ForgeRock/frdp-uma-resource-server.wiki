@@ -56,8 +56,8 @@ Implementing a solution could be done by setting a system wide option that would
 | Term | Quantity | Description |
 | ---- | -------- | ----------- |
 | Owner | | Abstract concept of an owner.  Can be a human user or a service / proxy account.  Has a means to be authenticated.
-| Registered Owner | 1 | An `owner` that is used to register a UMA resource.  Is authenticated by the Authorization Server (AS)
-| Effective Owner | 1 or more | An `owner` that is associated with a resource, only in the Resource Server (RS). 
+| Registered Owner | 1 | Used to register a UMA resource.  Is authenticated by the Authorization Server (AS) and has a PAT.
+| Effective Owner | 1 or more | Associated with a resource, only in the Resource Server (RS). 
 | Primary Owner | 1 | The first `owner` in an ordered collection of Effective Owners.
 
 Two ways that this project could be implemented:
