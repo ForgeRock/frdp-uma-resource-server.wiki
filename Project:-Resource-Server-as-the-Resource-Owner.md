@@ -109,7 +109,13 @@ The Resource Sever will have a new configuration option called `mode`.  The `mod
 
 ### Configuration change:
 
-The Resource Server has an existing JSON file, `resource-server.json`. Will extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials:
+The Resource Server has an existing JSON file, `resource-server.json`. Extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials.  The `owner` object support the following attributes:
+
+| Attribute | Required | Description |
+|-----------|----------|-------------|
+| `mode` | True | Must be set to either `person` or `service` |
+| `id` | False | If `mode` == `service` ... login identifier for the Resource Owner Service Account (ROSA).
+| `password` | False | If `mode` == `service` ... password to authenticate the ROSA.
 
 Example `resource-server.json` for "person" mode:
 
