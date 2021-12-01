@@ -234,7 +234,40 @@ The "Owner Management" API provides the following:
 * Add an effective owner (if does not exist)
 * Remove an effective owner (if exists)
 
-### Considerations:
+## Considerations:
+
+### Multiple Service Accounts
+
+Below is an alternative design to support multiple service accounts. Could define one as a "default".  A "create" operation could specify which Resource Owner Service Account (ROSA) to use.
+
+```
+{
+  "rs": {
+    ...,
+    "owner": {
+      "mode": "service",
+      "default": "rosa",
+      "accounts" [
+        {
+          "id": "rosa",
+          "password": "password"
+        },
+        {
+          "id": "org1sa",
+          "password": "password"
+        },
+        {
+          "id": "system1sa",
+          "password": "password"
+        },
+      ]
+    }
+  },
+  ...
+}
+```
+
+### Resource Record "effective" Objects
 
 Below is an alternate design for the `effective` array.  It would be a collection of objects that represent the owners.  Each object could contain metadata about each owner.
 
