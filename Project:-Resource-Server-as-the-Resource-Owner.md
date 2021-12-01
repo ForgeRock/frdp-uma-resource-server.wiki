@@ -4,7 +4,7 @@
 * The resources are "owned" by the organization.  
 * There may be a need to change the owner of a resource.  
 * A resource needs to have more than one owner.
-* Complexity of managing tokens (PAT).
+* Complexity of managing tokens, Protection API Token (PAT).
 
 # How
 
@@ -79,21 +79,18 @@ This project would have the following changes / features:
 The use of a Resource Owner Service Account (ROSA) to manage the life-cycle of resources has the following "pros" and "cons":
 
 * **Pros:**
-  * Management of the PAT can be completely controlled by the Resource Server
+  * Management of the Protection API Token (PAT) can be completely controlled by the Resource Server
   * The "effective" owner can be easily changed
   * There can be more than one "effective" owner
   * The "effective" owner could use other means to authenticate to the Resource Server
   * Ability to create policy "on behalf" of another user.
 * **Cons:**
   * Authorization Server does not know who the "effective" owner is
-  * Owner(s) would not be able to manage resources through Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
-  * From the Authorization Server (AS), a (human) resource owner would not have visibility about resources across different Resource 
+  * Human Resource Owner(s) would not be able to manage resources through the Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
+  * From the Authorization Server (AS), a Human (real) Resource Owner would not have visibility about resources across different Resource Servers
   * Access Requests (from failed Requesting Party flow) are generated for the "registered" owner, in this case the Resource Owner Service Account (ROSA).  Would need a way for the "effective" owner to manage requests for access.
 
-
-----
-
-The project involves the following enhancements / features
+**The project involves the following enhancements / features**
 
 ## Resource Server 
 
