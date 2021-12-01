@@ -58,7 +58,7 @@ Implementing a solution could be done by setting a system wide option that would
 | Owner | | Abstract concept of an owner.  Can be a human user or a service / proxy account.  Has a means to be authenticated.
 | Registered Owner | 1 | Used to register a UMA resource (and maintain policy).  Is authenticated by the Authorization Server (AS) and has a PAT.
 | Effective Owner | 0, 1 or more | Associated with a resource, in the Resource Server (RS). Authenticates to the Authorization Server (AS).
-| Primary Owner | 1 | The first `owner` in an ordered collection of Effective Owners.
+| Primary Owner | 0, 1 | The first `owner` in an ordered collection of Effective Owners.
 
 Two ways that this project could be implemented:
 
@@ -111,12 +111,18 @@ The configuration, `.../WEB-INF/config/resource-server.json`, of the Resource Se
 }
 ```
 
-The `mode` determines how UMA resources are registered:
+The `mode` determines how UMA resource's life-cycle are managed.  This includes Resource life-cycle operations:
+
+* Creation
+* Registration
+* Update (attributes)
+* Policy management
+* Delete
 
 | Mode | Description |
 |------|-------------|
-| `person` | The Owner will be the authenticated (SSO Token) owner |
-| `service` | The Owner will be the Resource Server service account.  If there's an authenticated user (SSO Token) they will be added as an `effective` owner.
+| `person` | The Registered Owner will be the authenticated (SSO Token) owner. This is the default (traditional) mode. |
+| `service` | The Registered Owner will be the Resource Server Service Account (ROSA).  If there's an authenticated user (SSO Token) they will be added as an `effective` owner.
 
 ### Resource document `owner` change:
 
