@@ -99,7 +99,24 @@ The project involves the following enhancements / features
 
 ### Configuration change:
 
-The configuration of the Resource Server would have the following update:
+The configuration, `.../WEB-INF/config/resource-server.json`, of the Resource Server would have the following update.  Add a new object named `owner` with the following structure:
+
+```
+"rs": {
+  ...
+  "owner": {
+    "mode": "person | service"
+  },
+  ...
+}
+```
+
+The `mode` determines how UMA resources are registered:
+
+| Mode | Description |
+|------|-------------|
+| `person` | The Owner will be the authenticated (SSO Token) owner |
+| `service` | The Owner will be the Resource Server service account.  If there's an authenticated user (SSO Token) they will be added as an `effective` owner.
 
 ### Resource document `owner` change:
 
