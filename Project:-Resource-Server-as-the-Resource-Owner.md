@@ -202,23 +202,6 @@ _Proposed_ Resource Server document for a `resource`, if the owner is a service 
 
 ```
 
-Below is an alternate design for the `effective` array.  It would be a collection of objects that represent the owners.  Each object could contain metadata about each owner.
-
-```
-"effective": [
-  {
-    "id": "bsmith",
-    "comment": "Parent, father",
-    "primary": true,
-    "actions": [ "create_policy", "manage_owners", .... ]
-  },
-  {
-    "id": "msmith",
-    "comment": "Parent, mother",
-    "action": [ "read_policy" ]
-  }
-]
-```
 
 The above _proposed_ example resource record uses a `type` attribute in the `owner` record.  This would not be needed if an implementation exclusively uses a Resource Owner Service Account (ROSA) for all operations and resources.
 
@@ -250,3 +233,22 @@ The "Owner Management" API provides the following:
 * Add an effective owner (if does not exist)
 * Remove an effective owner (if exists)
 
+### Considerations:
+
+Below is an alternate design for the `effective` array.  It would be a collection of objects that represent the owners.  Each object could contain metadata about each owner.
+
+```
+"effective": [
+  {
+    "id": "bsmith",
+    "comment": "Parent, father",
+    "primary": true,
+    "actions": [ "create_policy", "manage_owners", .... ]
+  },
+  {
+    "id": "msmith",
+    "comment": "Parent, mother",
+    "action": [ "read_policy" ]
+  }
+]
+```
