@@ -44,7 +44,7 @@ Implementing a solution could be done by setting a system wide option that would
   * Resource life-cycle: create, register, policy, update, delete
   * Discovery, getting resources that are "discoverable" for a given owner
   * Shared-With-Me, Requesting Party being able to access that have already been shared to them
-  * Request management, failed access attempts generated "access requests", need to be approved by the owner
+  * Request management, failed access attempts generated "access requests", needs to be approved by an "effective" owner
 * Enable use of either "person" or "service" account globally
 * Allow use of either type on a per resource basis
 * Implement setting of "alternate" owners 
