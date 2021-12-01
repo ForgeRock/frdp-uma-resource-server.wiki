@@ -97,9 +97,13 @@ The project involves the following enhancements / features
 
 ## Resource Server 
 
+### Configuration change:
+
+The configuration of the Resource Server would have the following update:
+
 ### Resource document `owner` change:
 
-The resource's `owner` would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
+The resource's `owner` (in the JSON document) would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
 
 | Name | Type | Description | Example 
 |-------|-------|--------------|---------
@@ -133,14 +137,35 @@ _Current_ Resource Server document for a `resource`:
 }
 ```
 
-_Proposed_ Resource Server document for a `resource`:
+_Proposed_ Resource Server document for a `resource`, if the owner is a real person:
 
 ```
 {
     "uid": "...",
     "data": {
       "owner": {
-        "type": "person | service",
+        "type": "person",
+        "id": "..."
+      },
+      "access": "...",
+      "meta": { ... },
+      "content": { ... },
+      "register": "..."
+    },
+    "timestamps": {
+    }
+}
+
+```
+
+_Proposed_ Resource Server document for a `resource`, if the owner is a service account:
+
+```
+{
+    "uid": "...",
+    "data": {
+      "owner": {
+        "type": "service",
         "id": "...",
         "effective": [ "..." ]
       },
@@ -198,4 +223,8 @@ Service Accounts are authenticated by using matching `id` data from the `credent
 
 ### API to manage the effective owners
 
+The "Owner Management" API provides the following:
+
+* Add an effective owner (if does not exist)
+* Remove an effective owner (if exists)
 
