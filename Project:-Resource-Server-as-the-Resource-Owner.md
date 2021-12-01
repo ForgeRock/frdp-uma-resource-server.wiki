@@ -97,21 +97,7 @@ The project involves the following enhancements / features
 
 ## Resource Server 
 
-### Configuration change:
-
-The configuration, `.../WEB-INF/config/resource-server.json`, of the Resource Server would have the following update.  Add a new object named `owner` with the following structure:
-
-```
-"rs": {
-  ...
-  "owner": {
-    "mode": "person | service"
-  },
-  ...
-}
-```
-
-The `mode` determines how UMA resource's life-cycle are managed.  This includes Resource life-cycle operations:
+The Resource Sever will have a new configuration option called `mode`.  The `mode` determines how UMA resources are managed.  This includes Resource life-cycle operations:
 
 * Creation
 * Registration
@@ -123,6 +109,38 @@ The `mode` determines how UMA resource's life-cycle are managed.  This includes 
 |------|-------------|-----------------|
 | `person` | The Registered Owner will be the authenticated (SSO Token) owner. This is the default (traditional) mode. | The `owner.id` attribute will be the SSO Token user login.  The `owner.effective` attribute (array) will not exist.
 | `service` | The Registered Owner will be the Resource Server Service Account (ROSA).  If there's an authenticated user (SSO Token) they will be added as an `effective` owner. | The `owner.id` attribute will be the ROSA value.  If the "create" operation contains a valid SSO Token (not the ROSA), the user login is added to the `owner.effective` attribute (array).
+
+### Configuration change:
+
+The Resource Server has an existing JSON file, `resource-server.json`. Will extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials:
+
+Example `resource-server.json` for "person" mode:
+
+```
+"rs": {
+  ...
+  "owner": {
+    "mode": "person"
+  },
+  ...
+}
+```
+
+Example `resource-server.json` for "service" mode:
+
+```
+{
+  "rs": {
+    ...,
+    "owner": {
+      "mode": "service",
+      "id": "rosa",
+      "password": "password"
+    }
+  },
+  ...
+}
+```
 
 ### Resource document `owner` change:
 
@@ -205,26 +223,6 @@ _Proposed_ Resource Server document for a `resource`, if the owner is a service 
 
 The above _proposed_ example resource record uses a `type` attribute in the `owner` record.  This would not be needed if an implementation exclusively uses a Resource Owner Service Account (ROSA) for all operations and resources.
 
-
-### Configuration of service accounts:
-
-The Resource Server has an existing JSON file, `resource-server.json`. Will extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials:
-
-Updated `resource-server.json`:
-
-```
-{
-  "rs": {
-    ...,
-    "owner": {
-      "mode": "service",
-      "id": "rosa",
-      "password": "password"
-    }
-  },
-  ...
-}
-```
 
 ### API to manage the effective owners
 
