@@ -119,10 +119,10 @@ The `mode` determines how UMA resource's life-cycle are managed.  This includes 
 * Policy management
 * Delete
 
-| Mode | Description |
-|------|-------------|
-| `person` | The Registered Owner will be the authenticated (SSO Token) owner. This is the default (traditional) mode. |
-| `service` | The Registered Owner will be the Resource Server Service Account (ROSA).  If there's an authenticated user (SSO Token) they will be added as an `effective` owner.
+| Mode | Description | Resource Record |
+|------|-------------|-----------------|
+| `person` | The Registered Owner will be the authenticated (SSO Token) owner. This is the default (traditional) mode. | The `owner.id` attribute will be the SSO Token user login.  The `owner.effective` attribute (array) will not exist.
+| `service` | The Registered Owner will be the Resource Server Service Account (ROSA).  If there's an authenticated user (SSO Token) they will be added as an `effective` owner. | The `owner.id` attribute will not exist.  If the "create" operation contains a valid SSO Token, the user login is added to the `owner.effective` attribute (array).
 
 ### Resource document `owner` change:
 
@@ -189,7 +189,6 @@ _Proposed_ Resource Server document for a `resource`, if the owner is a service 
     "data": {
       "owner": {
         "type": "service",
-        "id": "...",
         "effective": [ "..." ]
       },
       "access": "...",
