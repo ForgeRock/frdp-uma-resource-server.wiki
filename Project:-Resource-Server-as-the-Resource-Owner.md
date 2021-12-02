@@ -1,5 +1,7 @@
 # Why
 
+A traditional deployment of an UMA solution has an authenticated "human user" perform Resource Owner (RO) operations.  These operations include the registration and maintenance of UMA resources.  There are situations where a "human user" Resource Owner is not able to execute some operations.  This project evaluates the concept of having the Resource Server (SA) act as a Resource Owner (RO).  The list below outlines some of the issues and opportunities that could be addressed by this project:
+
 * An organization may have resources that are not "owned" by a specific / unique (human) owner.  
 * The resources are "owned" by the organization.  
 * There may be a need to change the owner of a resource.  
