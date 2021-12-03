@@ -111,7 +111,9 @@ The Resource Sever will have a new configuration option called `mode`.  The `mod
 
 ### Configuration change:
 
-The Resource Server has an existing JSON file, `resource-server.json`. Extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials.  The `owner` object support the following attributes:
+The Resource Server has an existing JSON file, `resource-server.json`. 
+
+Extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials.  The `owner` object support the following attributes:
 
 | Attribute | Required | Description |
 |-----------|----------|-------------|
@@ -146,6 +148,22 @@ Example `resource-server.json` for "service" mode:
   ...
 }
 ```
+
+Extend the `rs` Object to contain a "admin" account.  The "admin" account is used to perform REST API operations when there is no authenticate "owner".
+
+Example `resource-server.json` for the Resource Server admin account:
+
+```
+"rs": {
+  ...
+  "admin": {
+    "id": "rsadmin",
+    "password": "password"
+  },
+  ...
+}
+```
+
 
 ### Resource document `owner` change:
 
