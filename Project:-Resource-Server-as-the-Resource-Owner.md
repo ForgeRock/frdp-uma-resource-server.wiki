@@ -12,14 +12,15 @@ A traditional deployment of an UMA solution has an authenticated "human user" pe
 
 ## The Resource Server (RS)
 
-* A Resource Owner Service Account (ROSA) would be used by the Resource Server (RS)
+* A Resource Owner Service Account (ROSA) would be used by the Resource Server (RS) UMA / AM policy operations
 * The ROSA would authenticate to the Authorization Server (AS) and generate / manage a UMA PAT
 * Resource management operations (create, register, update, share, delete) would be implemented by the ROSA
 * The ROSA would create and maintain Authorization Server (AS) ForgeRock Access Manager policies
-* The resource meta data would maintain information about a "real" user (data subject) and the ROSA user
+* The resource meta data would contain information about the ROSA user used to perform UMA nd AM policy operations
+* The resource meta data would maintain information about a "real" user (data subject).But, this is now optional
 * Configuration would be extended to support ROSA capabilities
 * TBD: Each resource can use either a "human" owner or a service account owner
-* Extend the `manage` API to support the management of "ROSA" user
+* Extend the `manage` API to support the "ROSA" user
 
 ## The Authorization Server (AS)
 
@@ -29,38 +30,36 @@ A traditional deployment of an UMA solution has an authenticated "human user" pe
 
 ## Configuration options
 
-Implementing a solution could be done by setting a system wide option that would effect all resources, providing a means (API) where the owner type could be set on a per resource basis, a policy driven system to determine if the owner should be a human or service account.
+Implementing a solution could be done by setting a system wide option that would effect all resources, providing a means (API) where the owner `type` could be set on a per resource basis.
 
 * System wide setting that either enables one of the following:
   * Resources will use the authenticated user as the "owner" with `type` set to `person` (current implementation)
   * Resources will use a defined service account with `type` set to `service`
 * Provide an API option to set the owner as a `person` or `service` type on a per resource basis
-* Implement a policy system that sets owner type to `service` based on meta data of the resource
+* Admin accounts would be enable to perform resource management via proxy systems
 
 ## Phased development
 
 * Change MongoDB document format, change `owner` from attribute (String) to an object.  No change in functionality
+* Change MongoDB document format, add `rosa` attribute (String) to an object. Contains the internal `rosa` credential identifier that is used to manage the resource.
 * Implement configuration of Resource Owner Service Account (ROSA)
   * Global support "all or nothing" / "on or off"
   * Configuration of the service account
-  * Resource life-cycle: create, register, policy, update, delete
+  * Resource management: create, register, policy, update, delete
   * Discovery, getting resources that are "discoverable" for a given owner
   * Shared-With-Me, Requesting Party being able to access that have already been shared to them
   * Request management, failed access attempts generated "access requests", needs to be approved by an "effective" owner
 * Enable use of either "person" or "service" account globally
 * Allow use of either type on a per resource basis
-* Implement setting of "alternate" owners 
 
 # What
 
 ## Definitions:
 
-| Term | Quantity | Description |
-| ---- | -------- | ----------- |
-| Owner | | Abstract concept of an owner.  Can be a human user or a service / proxy account.  Has a means to be authenticated.
-| Registered Owner | 1 | Used to register a UMA resource (and maintain policy).  Is authenticated by the Authorization Server (AS) and has a PAT.
-| Effective Owner | 0, 1 or more | Associated with a resource, in the Resource Server (RS). Authenticates to the Authorization Server (AS).
-| Primary Owner | 0, 1 | The first `owner` in an ordered collection of Effective Owners.
+| Terminology | Quantity | Type | Description |
+| ---- | -------- | ---- | ----------- |
+| Owner | 0, 1 | `String` | Unique identifier for the owner of the resource (may be empty / null).  Will eventually need. to be authenticated by the Authorization Server (AS) if used to perform management operations.
+| ROSA | 1 | `String` | Resource Owner Service Account (ROSA) is a "proxy" account that is authenticated to the Authorization Server (AS) and is used to perform UMA and AM policy management operations.
 
 Two ways that this project could be implemented:
 
@@ -74,23 +73,19 @@ This project would have the following changes / features:
   * Different Resource Owner Service Accounts could be used.  
 * Authorization Server (AS) resources would be registered by the Resource Owner Service Account (ROSA).
 * The Resource Server's metadata, for resources, would be enhanced:
-  * Redefine the meaning of "owner" as the "UMA" Resource Owner (used for UMA and Policy operations), could be a "real" user or ROSA
-  * If ROSA is used for the "owner", all operations are performed by the Resource Server (without need for real human interaction)
-  * Define an "effective" Resource Owner.  This value can be changed and can be multi-valued
+  * If ROSA is used, store identifier in `rosa` attribute
 
 The use of a Resource Owner Service Account (ROSA) to manage the life-cycle of resources has the following "pros" and "cons":
 
 * **Pros:**
   * Management of the Protection API Token (PAT) can be completely controlled by the Resource Server
-  * The "effective" owner can be easily changed
-  * There can be more than one "effective" owner
-  * The "effective" owner could use other means to authenticate to the Resource Server
-  * Ability to create policy "on behalf" of another user.
+  * The `owner` can be easily changed
+  * Ability to create policy "on behalf" of another user ... setting the `owner` attribute
 * **Cons:**
-  * Authorization Server does not know who the "effective" owner is
-  * Human Resource Owner(s) would not be able to manage resources through the Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
-  * From the Authorization Server (AS), a Human (real) Resource Owner would not have visibility about resources across different Resource Servers
-  * Access Requests (from failed Requesting Party flow) are generated for the "registered" owner, in this case the Resource Owner Service Account (ROSA).  Would need a way for the "effective" owner to manage requests for access.
+  * Authorization Server does not know who the owner is
+  * Real resource owner(s) would not be able to manage resources through the Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
+  * From the Authorization Server (AS), a real resource owner would not have visibility about resources across different Resource Servers
+  * Access Requests (from failed Requesting Party flow) are generated for the "UMA registered" owner, in this case the Resource Owner Service Account (ROSA).  Would need a way for the "effective" owner to manage requests for access.
 
 **The project involves the following enhancements / features**
 
