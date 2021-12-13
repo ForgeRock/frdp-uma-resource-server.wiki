@@ -1,25 +1,25 @@
 # Why
 
-A traditional deployment of an UMA solution has an authenticated "human user" perform Resource Owner (RO) operations.  These operations include the registration and maintenance of UMA resources.  There are situations where a "human user" Resource Owner is not able to execute some operations.  This project evaluates the concept of having the Resource Server (SA) act as a Resource Owner (RO).  The list below outlines some of the issues and opportunities that could be addressed by this project:
+A traditional deployment of an UMA solution has an authenticated "human user" perform Resource Owner (RO) operations.  These operations include the registration and maintenance of UMA resources.  There are situations where a "human user" Resource Owner is not able to execute operations.  This project evaluates the concept of having the Resource Server (SA) act as a Resource Owner (RO).  The list below outlines some of the issues and opportunities that could be addressed by this project:
 
 * An organization may have resources that are not "owned" by a specific / unique (human) owner.  
 * The resources are "owned" by the organization.  
 * There may be a need to change the owner of a resource.  
-* A resource needs to have more than one owner.
+* More than one user needs to perform management tasks for a given resource
 * Complexity of managing tokens, Protection API Token (PAT).
 
 # How
 
 ## The Resource Server (RS)
 
-* A Resource Owner Service Account (ROSA) would be exclusively used by the Resource Server (RS)
-* Resource life-cycle operations (create, register, update, share, delete) would be performed by the ROSA
+* A Resource Owner Service Account (ROSA) would be used by the Resource Server (RS)
 * The ROSA would authenticate to the Authorization Server (AS) and generate / manage a UMA PAT
-* The ROSA would create and maintain Authorization Server (AS) policies ... ForgeRock Access Manager
-* The meta data could maintain information about a "real" owner ("effective" owner) of a resource
-* Configuration could be extended to support ROSA capabilities
-* Each resource can use either a "human" owner or a service account owner
-* Extend the `manage` API to support the management of "effective" owners (changing, adding, removing)
+* Resource management operations (create, register, update, share, delete) would be implemented by the ROSA
+* The ROSA would create and maintain Authorization Server (AS) ForgeRock Access Manager policies
+* The resource meta data would maintain information about a "real" user (data subject) and the ROSA user
+* Configuration would be extended to support ROSA capabilities
+* TBD: Each resource can use either a "human" owner or a service account owner
+* Extend the `manage` API to support the management of "ROSA" user
 
 ## The Authorization Server (AS)
 
