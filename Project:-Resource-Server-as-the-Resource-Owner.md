@@ -91,39 +91,38 @@ The use of a Resource Owner Service Account (ROSA) to manage the life-cycle of r
 
 ## Resource Server 
 
-The Resource Sever will have a new configuration option called `mode`.  The `mode` determines how UMA resources are managed.  This includes Resource life-cycle operations:
+The Resource Sever will have a new configuration option called `mode`.  The `mode` determines how UMA resources are managed.  This includes Resource management operations:
 
 * Creation
 * Registration
-* Update (attributes)
+* Update (meta data attributes)
 * Policy management
 * Delete
 
 | Mode | Description | Resource Record |
 |------|-------------|-----------------|
-| `person` | The Registered Owner will be the authenticated (SSO Token) owner. This is the default (traditional) mode. | The `owner.id` attribute will be the SSO Token user login.  The `owner.effective` attribute (array) will not exist.
-| `service` | The Registered Owner will be the Resource Server Service Account (ROSA).  If there's an authenticated user (SSO Token) they will be added as an `effective` owner. | The `owner.id` attribute will be the ROSA value.  If the "create" operation contains a valid SSO Token (not the ROSA), the user login is added to the `owner.effective` attribute (array).
+| `person` | The UMA registered owner will be the authenticated (SSO Token) owner. This is the default (traditional) mode. | The `owner` attribute will be the SSO Token user login.
+| `service` | The UMA registered owner will be the Resource Server Service Account (ROSA).  The authenticated user (SSO Token) they will be used to set the `owner`. | The `owner` attribute will be the SSO Token username. The `rosa` attribute will be the ROSA value.  The the REST API sets the `owner`, then this value will be used to set the `owner` attribute.
 
 ### Configuration change:
 
 The Resource Server has an existing JSON file, `resource-server.json`. 
 
-Extend the `rs` Object to contain a new `owner` Object which will have the "service account" credentials.  The `owner` object support the following attributes:
+Extend the `rs` Object to contain a new `rosa` Attribute which will have the identifier of the ROSA credentials.
 
 | Attribute | Required | Description |
 |-----------|----------|-------------|
-| `mode` | True | Must be set to either `person` or `service` |
-| `id` | False | If `mode` == `service` ... login identifier for the Resource Owner Service Account (ROSA).
-| `password` | False | If `mode` == `service` ... password to authenticate the ROSA.
+| `mode` | `true` | Must be set to either `person` or `service` |
+| `owner` | `false` | Unique identifier of the real user that that owns the resource |
+| `rosa` | `false` | Identified of the ROSA (only if `mode` is `service`) |
 
 Example `resource-server.json` for "person" mode:
 
 ```
 "rs": {
   ...
-  "owner": {
-    "mode": "person"
-  },
+  "mode": "person"
+  "owner": "..."
   ...
 }
 ```
@@ -134,11 +133,9 @@ Example `resource-server.json` for "service" mode:
 {
   "rs": {
     ...,
-    "owner": {
-      "mode": "service",
-      "id": "rosa",
-      "password": "password"
-    }
+    "mode": "service",
+    "owner": "...",
+    "rosa": "service_account",
   },
   ...
 }
