@@ -75,7 +75,7 @@ This project would have the following changes / features:
 * The Resource Server's metadata, for resources, would be enhanced:
   * If ROSA is used, store identifier in `rosa` attribute
 
-The use of a Resource Owner Service Account (ROSA) to manage the life-cycle of resources has the following "pros" and "cons":
+The use of a Resource Owner Service Account (ROSA) to manage resources has the following "pros" and "cons":
 
 * **Pros:**
   * Management of the Protection API Token (PAT) can be completely controlled by the Resource Server
@@ -121,8 +121,7 @@ Example `resource-server.json` for "person" mode:
 ```
 "rs": {
   ...
-  "mode": "person"
-  "owner": "..."
+  "mode": "person",
   ...
 }
 ```
@@ -134,7 +133,6 @@ Example `resource-server.json` for "service" mode:
   "rs": {
     ...,
     "mode": "service",
-    "owner": "...",
     "rosa": "service_account",
   },
   ...
@@ -164,8 +162,8 @@ The resource's `owner` (in the JSON document) would be changed from a String att
 | Name | Type | Description | Example 
 |-------|-------|--------------|---------
 | `type` | String | Indicates if the UMA / policy "owner" is a human person or a service account | `person` or `service`
-| `id` | String | Registered UMA / policy resource owner, either human or service | `bjensen` or `ro_sa`
-| `effective` | Array | If the `type` is "service" ... Collection of Strings that represent the owner(s) of the resource.  May contain zero, one or more values. | `[ "bjensen", "dcrane" ]`
+| `id` | String | Registered UMA / policy resource owner, either human or service | `bjensen` or `rosa`
+
 
 Owner `type` values have the following meaning:
 
@@ -201,7 +199,7 @@ _Proposed_ Resource Server document for a `resource`, if the owner is a real per
     "data": {
       "owner": {
         "type": "person",
-        "id": "..."
+        "id": "authenticated_username"
       },
       "access": "...",
       "meta": { ... },
@@ -222,7 +220,7 @@ _Proposed_ Resource Server document for a `resource`, if the owner is a service 
     "data": {
       "owner": {
         "type": "service",
-        "effective": [ "..." ]
+        "id": "service_account",
       },
       "access": "...",
       "meta": { ... },
@@ -239,62 +237,8 @@ _Proposed_ Resource Server document for a `resource`, if the owner is a service 
 The above _proposed_ example resource record uses a `type` attribute in the `owner` record.  This would not be needed if an implementation exclusively uses a Resource Owner Service Account (ROSA) for all operations and resources.
 
 
-### API to manage the effective owners
+### API to manage the owner
 
-The "Owner Management" API provides the following:
+The "Management" API provides the following:
 
-* Add an effective owner (if does not exist)
-* Remove an effective owner (if exists)
-
-## Considerations:
-
-### Multiple Service Accounts
-
-Below is an alternative design to support multiple service accounts. Could define one as a "default".  A "create" operation could specify which Resource Owner Service Account (ROSA) to use.
-
-```
-{
-  "rs": {
-    ...,
-    "owner": {
-      "mode": "service",
-      "default": "rosa",
-      "accounts" [
-        {
-          "id": "rosa",
-          "password": "password"
-        },
-        {
-          "id": "org1sa",
-          "password": "password"
-        },
-        {
-          "id": "system1sa",
-          "password": "password"
-        },
-      ]
-    }
-  },
-  ...
-}
-```
-
-### Resource Record "effective" Objects
-
-Below is an alternate design for the `effective` array.  It would be a collection of objects that represent the owners.  Each object could contain metadata about each owner.
-
-```
-"effective": [
-  {
-    "id": "bsmith",
-    "comment": "Parent, father",
-    "primary": true,
-    "actions": [ "create_policy", "manage_owners", .... ]
-  },
-  {
-    "id": "msmith",
-    "comment": "Parent, mother",
-    "action": [ "read_policy" ]
-  }
-]
-```
+* Add, Change. Remove owner
