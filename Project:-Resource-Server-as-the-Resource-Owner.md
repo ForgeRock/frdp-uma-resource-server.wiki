@@ -40,8 +40,8 @@ Implementing a solution could be done by setting a system wide option that would
 
 ## Phased development
 
-* Change MongoDB document format, change `owner` from attribute (String) to an object.  No change in functionality
-* Change MongoDB document format, add `rosa` attribute (String) to an object. Contains the internal `rosa` credential identifier that is used to manage the resource.
+* Change MongoDB document formar:
+  * Add `rosa` attribute (String) to an object. Contains the internal `rosa` credential identifier that is used to manage the resource.
 * Implement configuration of Resource Owner Service Account (ROSA)
   * Global support "all or nothing" / "on or off"
   * Configuration of the service account
@@ -58,12 +58,13 @@ Implementing a solution could be done by setting a system wide option that would
 
 | Terminology | Quantity | Type | Description |
 | ---- | -------- | ---- | ----------- |
-| Owner | 0, 1 | `String` | Unique identifier for the owner of the resource (may be empty / null).  Will eventually need. to be authenticated by the Authorization Server (AS) if used to perform management operations.
+| Owner | 0, 1 | `String` | Unique identifier for the owner of the resource (may be empty / null).  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations.
 | ROSA | 1 | `String` | Resource Owner Service Account (ROSA) is a "proxy" account that is authenticated to the Authorization Server (AS) and is used to perform UMA and AM policy management operations.
+| Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.
 
 Two ways that this project could be implemented:
 
-1. Support the existing model where the authenticated end-user, to the RS, registers the resource to the Authorization Server ... and, enable the use of a Resource Owner Service Account (ROSA) to register resources to the Authorization Server.
+1. Support the existing model where the authenticated end-user registers the resource to the Authorization Server ... and, enable the use of a Resource Owner Service Account (ROSA) to register resources to the Authorization Server.
 1. Only use a Resource Owner Service Account (ROSA) to register all resource with the Authorization Server, of behave of the "effective" owner(s).
 
 This project would have the following changes / features:
@@ -82,7 +83,7 @@ The use of a Resource Owner Service Account (ROSA) to manage resources has the f
   * The `owner` can be easily changed
   * Ability to create policy "on behalf" of another user ... setting the `owner` attribute
 * **Cons:**
-  * Authorization Server does not know who the owner is
+  * Authorization Server does not know who the "human" owner is
   * Real resource owner(s) would not be able to manage resources through the Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
   * From the Authorization Server (AS), a real resource owner would not have visibility about resources across different Resource Servers
   * Access Requests (from failed Requesting Party flow) are generated for the "UMA registered" owner, in this case the Resource Owner Service Account (ROSA).  Would need a way for the "effective" owner to manage requests for access.
@@ -113,7 +114,6 @@ Extend the `rs` Object to contain a new `rosa` Attribute which will have the ide
 | Attribute | Required | Description |
 |-----------|----------|-------------|
 | `mode` | `true` | Must be set to either `person` or `service` |
-| `owner` | `false` | Unique identifier of the real user that that owns the resource |
 | `rosa` | `false` | Identified of the ROSA (only if `mode` is `service`) |
 
 Example `resource-server.json` for "person" mode:
