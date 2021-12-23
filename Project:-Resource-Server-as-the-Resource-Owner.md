@@ -155,22 +155,9 @@ Example `resource-server.json` for the Resource Server admin account:
 ```
 
 
-### Resource document `owner` change:
+### Resource document change:
 
-The resource's `owner` (in the JSON document) would be changed from a String attribute to an object.  The `owner` object would contain the following attributes:
-
-| Name | Type | Description | Example 
-|-------|-------|--------------|---------
-| `type` | String | Indicates if the UMA / policy "owner" is a human person or a service account | `person` or `service`
-| `id` | String | Registered UMA / policy resource owner, either human or service | `bjensen` or `rosa`
-
-
-Owner `type` values have the following meaning:
-
-| Type | Description | Meaning
-| ---- | ----------- | ----------
-| `person` | Human User | A person that can authenticate with the Authorization Server
-| `service` | Org / System User | An account that can represent an organization / department
+Add support for the `rosa` String attribute and the `subject` Array of Strings.
 
 The documents stored in the `resources` collection will need to be updated to support these features.
 
@@ -178,64 +165,35 @@ _Current_ Resource Server document for a `resource`:
 
 ```
 {
-    "uid": "...",
-    "data": {
-      "owner": "...",
-      "access": "...",
-      "meta": { ... },
-      "content": { ... },
-      "register": "..."
-    },
-    "timestamps": {
-    }
+  "uid": "...",
+  "data": {
+    "owner": "...",
+    "access": "...",
+    "meta": { ... },
+    "content": { ... },
+    "register": "..."
+  },
+  "timestamps": { ... }
 }
 ```
 
-_Proposed_ Resource Server document for a `resource`, if the owner is a real person:
+_Proposed_ Resource Server document for a `resource`:
 
 ```
 {
-    "uid": "...",
-    "data": {
-      "owner": {
-        "type": "person",
-        "id": "authenticated_username"
-      },
-      "access": "...",
-      "meta": { ... },
-      "content": { ... },
-      "register": "..."
-    },
-    "timestamps": {
-    }
+  "uid": "...",
+  "data": {
+    "owner": "person",
+    "access": "...",
+    "rosa": "...",
+    "subjects": [ "" ],      
+    "meta": { ... },
+    "content": { ... },
+    "register": "..."
+  },
+  "timestamps": { ... }
 }
-
 ```
-
-_Proposed_ Resource Server document for a `resource`, if the owner is a service account:
-
-```
-{
-    "uid": "...",
-    "data": {
-      "owner": {
-        "type": "service",
-        "id": "service_account",
-      },
-      "access": "...",
-      "meta": { ... },
-      "content": { ... },
-      "register": "..."
-    },
-    "timestamps": {
-    }
-}
-
-```
-
-
-The above _proposed_ example resource record uses a `type` attribute in the `owner` record.  This would not be needed if an implementation exclusively uses a Resource Owner Service Account (ROSA) for all operations and resources.
-
 
 ### API to manage the owner
 
