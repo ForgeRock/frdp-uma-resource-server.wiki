@@ -186,7 +186,7 @@ _Proposed_ Resource Server document for a `resource`:
     "owner": "",
     "access": "",
     "rosa": "",
-    "subjects": [ "" ],      
+    "subject": [ "" ],      
     "meta": { ... },
     "content": { ... },
     "register": ""
