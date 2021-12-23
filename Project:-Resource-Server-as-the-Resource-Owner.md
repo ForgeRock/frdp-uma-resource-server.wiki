@@ -165,13 +165,13 @@ _Current_ Resource Server document for a `resource`:
 
 ```
 {
-  "uid": "...",
+  "uid": "",
   "data": {
-    "owner": "...",
-    "access": "...",
+    "owner": "",
+    "access": "",
     "meta": { ... },
     "content": { ... },
-    "register": "..."
+    "register": ""
   },
   "timestamps": { ... }
 }
@@ -181,15 +181,15 @@ _Proposed_ Resource Server document for a `resource`:
 
 ```
 {
-  "uid": "...",
+  "uid": "",
   "data": {
-    "owner": "person",
-    "access": "...",
-    "rosa": "...",
+    "owner": "",
+    "access": "",
+    "rosa": "",
     "subjects": [ "" ],      
     "meta": { ... },
     "content": { ... },
-    "register": "..."
+    "register": ""
   },
   "timestamps": { ... }
 }
