@@ -203,7 +203,7 @@ When the Resource Server is configured to use `service` mode, the APIs will supp
 | User SSO | Admin SSO | owner attribute | REST API calls |
 |----------|-----------|-----------------|---------|
 | Yes      | Yes       | n/a             | Not allowed, can only have one SSO token |
-| No       | Yes       | not set         | Can be used to create, read, update, delete ANY record |
+| No       | Yes       | may be set      | Can be used to create, read, update, delete ANY record.  Can set the `owner` attribute |
 | Yes      | No        | set to username | Can ONLY create, read, update, delete records for the username |
 | No       | No        | n/a             | Not allowed, no anonymous access |
 
