@@ -196,7 +196,16 @@ _Proposed_ Resource Server document for a `resource`:
 }
 ```
 
-### API to manage the owner
+### REST API changes
+
+When the Resource Server is configured to use `service` mode, the APIs will support SSO session tokens that are authenticated with the `rsadmin` account instead of a real end-user's SSO session.  The `rsadmin` account is used when an API call does not have (or want) an associated `owner`.  In all situations, the resource is registered to the Authorization Server using the ROSA.  See the following conditions for SSO session tokens.
+
+| User SSO | Admin SSO | owner attribute | REST API calls |
+|----------|-----------|-----------------|---------|
+| Yes      | Yes       | n/a             | Not allowed, can only have one SSO token |
+| No       | Yes       | not set         | Can be used to create, read, update, delete ANY record |
+| Yes      | No        | set to username | Can ONLY create, read, update, delete records for the username |
+| No       | No        | n/a             | Not allowed, no anonymous access |
 
 The "Management" API provides the following:
 
