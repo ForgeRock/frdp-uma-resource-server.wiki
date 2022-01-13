@@ -205,14 +205,13 @@ _Proposed_ Resource Server document for a `resource`:
 
 ### REST API changes
 
-When the Resource Server is configured to use `service` mode, the APIs will support SSO session tokens that are authenticated with the `rsadmin` account instead of a real end-user's SSO session.  The `rsadmin` account is used when an API call does not have (or want) an associated `owner`.  In all situations, the resource is registered to the Authorization Server using the ROSA.  See the following conditions for SSO session tokens.
+When the Resource Server is configured to use `service` mode, the APIs will support SSO session tokens that are authenticated with the `rsadmin` account instead of a real end-user's SSO session username.  The `rsadmin` account is used when an API call does not have (or want) an associated `owner`.  See the following conditions for SSO session tokens.
 
 | User SSO | Admin SSO | owner attribute | REST API calls |
 |----------|-----------|-----------------|---------|
-| Yes      | Yes       | n/a             | Not allowed, can only have one SSO token |
-| No       | Yes       | may be set      | Can be used to create, read, update, delete ANY record.  Can set the `owner` attribute |
-| Yes      | No        | set to username | Can ONLY create, read, update, delete records for the username |
-| No       | No        | n/a             | Not allowed, no anonymous access |
+| No       | Yes       | SSO username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. |
+| No       | Yes       | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with mode set to `service` |
+| Yes      | No        | SSO username | Can ONLY create, read, update, delete records for the username |
 
 The "Management" API provides the following:
 
