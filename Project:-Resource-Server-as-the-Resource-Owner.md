@@ -58,8 +58,8 @@ Implementing a solution could be done by setting a system wide option that would
 
 | Terminology | Quantity | Type | Description |
 | ---- | -------- | ---- | ----------- |
-| Owner | 1 | `String` | Unique identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  If using "person mode" this value is the `username` from the SSO Session.  If using "service mode" this value is either the `username` from the SSO Session or a value set by an admin account (rsadmin).
-| ROSA | 0,1 | `String` | Resource Owner Service Account (ROSA) is a "proxy" account that is authenticated to the Authorization Server (AS) and is used to perform UMA and AM policy management operations.  This is only used with "service mode".  Will be empty for "person mode".
+| Owner | 1 | `String` | Identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  The value is either set to the `username` of an authenticated user or can be set to another non-empty value by an administrator.
+| Registrar | 1 | `String` | Identifier for the "account" that is used to register a UMA resource and manage policies.  The value is either the authenticated `username` or a valid Resource Owner Service Account (ROSA).
 | Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.
 
 Two ways that this project could be implemented:
