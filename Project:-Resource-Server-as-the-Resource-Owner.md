@@ -58,8 +58,8 @@ Implementing a solution could be done by setting a system wide option that would
 
 | Terminology | Quantity | Type | Description |
 | ---- | -------- | ---- | ----------- |
-| Owner | 0, 1 | `String` | Unique identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  If using "person mode" this value is the `username` from the SSO Session.  If using "service mode" this value is either the `username` from the SSO Session or a value set by an admin account (rsadmin).
-| ROSA | 1 | `String` | Resource Owner Service Account (ROSA) is a "proxy" account that is authenticated to the Authorization Server (AS) and is used to perform UMA and AM policy management operations.
+| Owner | 1 | `String` | Unique identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  If using "person mode" this value is the `username` from the SSO Session.  If using "service mode" this value is either the `username` from the SSO Session or a value set by an admin account (rsadmin).
+| ROSA | 0,1 | `String` | Resource Owner Service Account (ROSA) is a "proxy" account that is authenticated to the Authorization Server (AS) and is used to perform UMA and AM policy management operations.  This is only used with "service mode".  Will be empty for "person mode".
 | Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.
 
 Two ways that this project could be implemented:
@@ -110,19 +110,22 @@ The Resource Sever will have a new configuration option called `mode`.  The `mod
 
 The Resource Server has an existing JSON file, `resource-server.json`. 
 
-Extend the `rs` Object to contain a new `rosa` Attribute which will have the identifier of the ROSA credentials.
+Extend the `rs` Object to contain a new `mode` Object.  The `mode` attributes are used to define how the resources will be registered and the management of policies.   which determines how the `rosa` Attribute which will have the identifier of the ROSA credentials.
 
-| Attribute | Required | Description |
-|-----------|----------|-------------|
-| `mode` | `true` | Must be set to either `person` or `service` |
-| `rosa` | `false` | Identified of the ROSA (only if `mode` is `service`) |
+| Attribute | Required | Value |Description |
+|-----------|----------|-------|-------------|
+| `type` | `true` | `person`, `service` | For `person`, the authenticated username is used for the PAT, registration, policies. For `service`, the ROSA is used for the PAT, registration, policies |
+| `id` | `true` if "service" | "service_account" | Authenticated proxy account identifier for ROSA |
+| `password` | `true` if "service" | "password" | Password value for the proxy account ROSA |
 
 Example `resource-server.json` for "person" mode:
 
 ```
 "rs": {
   ...
-  "mode": "person",
+  "mode": {
+    "type": "person"
+  },
   ...
 }
 ```
@@ -133,8 +136,12 @@ Example `resource-server.json` for "service" mode:
 {
   "rs": {
     ...,
-    "mode": "service",
-    "rosa": "service_account",
+    "mode": {
+      "type": "service",
+      "id": "service_account",
+      "password": ""
+    },
+    ...
   },
   ...
 }
