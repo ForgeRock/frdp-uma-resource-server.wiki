@@ -210,7 +210,7 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 | Admin       | username  | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** with `rosa=false` option. |
 | Admin       | rosa      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
-The "Management" API provides the following updates:
+The "Manage" API provides the following new capabilities:
 
 * Change `owner` attribute:
   * Can only be done by the admin account
@@ -220,4 +220,14 @@ The "Management" API provides the following updates:
   * Set the value to an Array of strings.
   * The array values should be non-empty strings that represent usernames that can authenticate.
 
+
+### Implementation changes
+
+**`/manage`** 
+
+This interface (REST end point) is used to manage the life-cycle of resources by the traditional UMA Resource Owner (RO).  It is used by the "end user" account (the owner) to manage their own resources, as defined by the resource record's `owner` attribute.  It is also be used the "admin" account to manage **any** resource.
+
+**`/share`**
+
+This interface (REST end point) is used to access a resource by the traditional UMA Requesting Party (RqP).  Is is used to "discover" resources associated to certain owners.  Get a collection of resource that are currently being shared to the Requesting Party.
 
