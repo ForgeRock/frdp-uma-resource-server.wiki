@@ -212,10 +212,10 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 
 | SSO Session | Mode      | Owner    | REST API calls |
 |-------------|-----------|----------|---------|
-| User        | rosa      | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** with `rosa=true` option. |
-| User        | username  | username | Can ONLY create, read, update, delete records for the username Can override the default **registrar** with `rosa=false` option.|
-| Admin       | rosa      | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** with `rosa=true` option. |
-| Admin       | username  | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** with `rosa=false` option. |
+| User        | rosa      | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** mode. |
+| User        | username  | username | Can ONLY create, read, update, delete records for the username Can override the default **registrar** mode.|
+| Admin       | rosa      | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
+| Admin       | username  | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
 | Admin       | rosa      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
 The "Manage" API `/manage` provides the following new capabilities:
