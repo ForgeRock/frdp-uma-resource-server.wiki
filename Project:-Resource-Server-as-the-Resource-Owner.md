@@ -32,25 +32,24 @@ A traditional deployment of an UMA solution has an authenticated "human user" pe
 
 A solution could support a **registrar** that is either the authenticated user or the ROSA on a per resource basis.  A deployment of the Resource Server could be configured to "default" the **registrar** value to either mode: "user" or "rosa".  The **registrar** mode could be explicitly set via an API flag: `rosa=true` or `rosa=false`.
 
-* System wide setting that either enables one of the following:
-  * Resources will use the authenticated user as the "owner" with `type` set to `person` (current implementation)
-  * Resources will use a defined service account with `type` set to `service`
-* Provide an API option to set the owner as a `person` or `service` type on a per resource basis
-* Admin accounts would be enabled to perform resource management via proxy systems
+* System wide setting for the following:
+  * Default **registrar** mode: use ROSA or the authenticated username for registration
+* Provide an API option to set the `rosa` flag
+* Admin accounts would be enabled to perform resource management via automated / proxy systems
 
 ## Phased development
 
-* Change MongoDB document formar:
-  * Add `rosa` attribute (String) to an object. Contains the internal `rosa` credential identifier that is used to manage the resource.
+* Change MongoDB document format:
+  * Add `registrar` attribute (String) to the record object
+  * Add `subject` attribute (String Array) to the record object
 * Implement configuration of Resource Owner Service Account (ROSA)
-  * Global support "all or nothing" / "on or off"
+  * Global default for **registrar** mode
   * Configuration of the service account
   * Resource management: create, register, policy, update, delete
   * Discovery, getting resources that are "discoverable" for a given owner
   * Shared-With-Me, Requesting Party being able to access that have already been shared to them
   * Request management, failed access attempts generated "access requests", needs to be approved by an "effective" owner
-* Enable use of either "person" or "service" account globally
-* Allow use of either type on a per resource basis
+* Allow use of either **registrar** mode on a per resource basis
 
 # What
 
@@ -58,35 +57,30 @@ A solution could support a **registrar** that is either the authenticated user o
 
 | Terminology | Quantity | Type | Description |
 | ---- | -------- | ---- | ----------- |
-| Owner | 1 | `String` | Identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  The value is either set to the `username` of an authenticated user or can be set to another non-empty value by an administrator.
-| Registrar | 1 | `String` | Identifier for the "account" that is used to register a UMA resource and manage policies.  The value is either the authenticated `username` or a valid Resource Owner Service Account (ROSA).
-| Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.
-
-Two ways that this project could be implemented:
-
-1. Support the existing model where the authenticated end-user registers the resource to the Authorization Server ... and, enable the use of a Resource Owner Service Account (ROSA) to register resources to the Authorization Server.
-1. Only use a Resource Owner Service Account (ROSA) to register all resource with the Authorization Server, of behave of the "effective" owner(s).
+| Owner | 1 | `String` | Identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  The value is either set to the `username` of the authenticated user or can be set to another non-empty value by an administrator.
+| Registrar | 0,1 | `String` | Identifier for the "account" that is used to register a UMA resource and manage policies.  The value is either the authenticated `username` or a valid Resource Owner Service Account (ROSA).  This is the identifier that will be associated with the UMA Protection API Token (PAT).  If the value is empty, the resource is not an UMA registered resource (there is no `registration` GUID value).
+| Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.  Used for finding resource that "are about" a specific subject.
 
 This project would have the following changes / features:
 
-* A Resource Owner Service Account (ROSA) would be used by the Resource Server to manage resources.  
+* A Resource Owner Service Account (ROSA) may be used by the Resource Server to manage resources.  
   * Credentials for the Resource Owner Service Account (ROSA) are accessible by the Resource Server.
   * Different Resource Owner Service Accounts could be used.  
 * Authorization Server (AS) resources would be registered by the Resource Owner Service Account (ROSA).
 * The Resource Server's metadata, for resources, would be enhanced:
   * If ROSA is used, store identifier in `rosa` attribute
+* Saving of a resource's subject(s)
+* The `owner` can be changed
+* New array of `subject` strings. Could be used for searching / reporting
 
-The use of a Resource Owner Service Account (ROSA) to manage resources has the following "pros" and "cons":
+The use of a Resource Owner Service Account (ROSA) to manage a resource has the following "pros" and "cons":
 
 * **Pros:**
   * Management of the Protection API Token (PAT) can be completely controlled by the Resource Server
-  * The `owner` can be easily changed, is also optional
   * Ability to create policy "on behalf" of another user ... setting the `owner` attribute
-  * New array of `subject` strings. Could be used for searching / reporting
 * **Cons:**
-  * Authorization Server does not know who the "human" owner is
+  * Authorization Server does not know who the "human" UMA owner is
   * Real resource owner(s) would not be able to manage resources through the Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
-  * From the Authorization Server (AS), a person would not have visibility about resources across different Resource Servers
   * Access Requests (from failed Requesting Party flow) are generated for the "UMA registered" owner, in this case the Resource Owner Service Account (ROSA).  Would need a way for the "effective" owner to manage requests for access.
 
 **The project involves the following enhancements / features**
