@@ -104,35 +104,35 @@ The Resource Sever will have a new configuration option to set the default **reg
 
 The Resource Server has an existing JSON file, `resource-server.json`. 
 
-Extend the `rs` Object to contain a new `mode` Object.  The `mode` attributes are used to define how the resources will be registered and the management of policies.   which determines how the `rosa` Attribute which will have the identifier of the ROSA credentials.
+Extend the `rs` Object to contain a new `registrar` Object.  The `default` attribute defines how resources will be managed ... by either a end-user's `username` or by the Resource Owner Service Account (ROSA).
 
 | Attribute | Required | Value |Description |
 |-----------|----------|-------|-------------|
-| `type` | `true` | `person`, `service` | For `person`, the authenticated username is used for the PAT, registration, policies. For `service`, the ROSA is used for the PAT, registration, policies |
-| `id` | `true` if "service" | "service_account" | Authenticated proxy account identifier for ROSA |
-| `password` | `true` if "service" | "password" | Password value for the proxy account ROSA |
+| `default` | `true` | `username`, `rosa` | For `username`, the authenticated username is used for the PAT, registration, policies. For `rosa`, the ROSA is used for the PAT, registration, policies |
+| `id` | `true`  | "uma_rosa" | Authenticated proxy account identifier for ROSA |
+| `password` | `true` | "password" | Password value for the proxy account ROSA |
 
-Example `resource-server.json` for "person" mode:
+Example `resource-server.json` for default **registrar** set to "username":
 
 ```
 "rs": {
   ...
-  "mode": {
-    "type": "person"
+  "registrar": {
+    "default": "username"
   },
   ...
 }
 ```
 
-Example `resource-server.json` for "service" mode:
+Example `resource-server.json` for default **registrar** set to "rosa":
 
 ```
 {
   "rs": {
     ...,
-    "mode": {
-      "type": "service",
-      "id": "service_account",
+    "registrar": {
+      "default": "rosa",
+      "id": "uma_rosa",
       "password": ""
     },
     ...
