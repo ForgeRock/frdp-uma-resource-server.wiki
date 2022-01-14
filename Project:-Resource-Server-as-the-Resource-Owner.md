@@ -213,10 +213,8 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 
 | SSO Session | Mode      | Owner    | REST API calls |
 |-------------|-----------|----------|---------|
-| User        | rosa      | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** mode. |
-| User        | username  | username | Can ONLY create, read, update, delete records for the username Can override the default **registrar** mode.|
-| Admin       | rosa      | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
-| Admin       | username  | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
+| User        | rosa -or- username | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** mode. |
+| Admin       | rosa -or- username | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
 | Admin       | rosa      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
 The "Manage" API `/manage` provides the following new capabilities:
@@ -235,6 +233,10 @@ The "Manage" API `/manage` provides the following new capabilities:
 **`/manage`** 
 
 This interface (REST end point) is used to manage the life-cycle of resources by the traditional UMA Resource Owner (RO).  It is used by the "end user" account (the owner) to manage their own resources, as defined by the resource record's `owner` attribute.  It is also be used the "admin" account to manage **any** resource.
+
+| Method | URI | Params | Description|
+|--------|-----|-------------|-------|
+POST | `/manage/resource` | `mode=rosa or username`, `owner=username`| Create a new resource.  All users can set the `mode`.  Only an admin user can set the `owner`, if mode is "rosa" |
 
 **`/share`**
 
