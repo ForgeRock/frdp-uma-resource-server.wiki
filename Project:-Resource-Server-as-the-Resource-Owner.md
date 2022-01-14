@@ -236,7 +236,10 @@ This interface (REST end point) is used to manage the life-cycle of resources by
 
 | Method | URI | Params | Description|
 |--------|-----|-------------|-------|
-POST | `/manage/resource` | `mode=rosa or username`, `owner=username`| Create a new resource.  All users can set the `mode`.  Only an admin user can set the `owner`, if mode is "rosa" |
+| POST | `/manage/resources` | `mode=rosa or username`, `owner=username`| Create a new resource.  All users can set the `mode`.  Only an admin user can set the `owner`, if mode is "rosa" |
+| GET | `/manage/resources` | | Get the collection of resource identifiers where the authenticated user is the owner of a resource. |
+| GET | `/manage/resources/{id}` | | Get the resource details: meta, content, register, policy.  The authenticated user *must* be the owner or an admin account. |
+
 
 **`/share`**
 
