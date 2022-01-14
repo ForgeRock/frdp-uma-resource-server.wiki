@@ -159,7 +159,7 @@ Example `resource-server.json` for the Resource Server admin account:
 
 ### Resource document change:
 
-Add support for the `rosa` String attribute and the `subject` Array of Strings.
+Add support for the `registrar` String attribute and the `subject` Array of Strings.
 
 The documents stored in the `resources` collection will need to be updated to support these features.
 
@@ -187,7 +187,7 @@ _Proposed_ Resource Server document for a `resource`:
   "data": {
     "owner": "",
     "access": "",
-    "rosa": "",
+    "registrar": "",
     "subject": [ "" ],      
     "meta": { ... },
     "content": { ... },
@@ -199,7 +199,7 @@ _Proposed_ Resource Server document for a `resource`:
 
 ### REST API changes
 
-When the Resource Server is configured to use `service` mode, the APIs will support SSO session tokens that are authenticated with the `rsadmin` account instead of a real end-user's SSO session username.  The `rsadmin` account is used when an API call does not have (or want) an associated `owner`.  See the following conditions for SSO session tokens.
+The APIs will support SSO session tokens that are authenticated with the `rsadmin` "admin" account instead of a real end-user's SSO session username.  See the following conditions for SSO session tokens.
 
 | SSO Session | owner attribute | REST API calls |
 |-------------|-----------------|---------|
