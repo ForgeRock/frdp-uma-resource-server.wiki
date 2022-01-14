@@ -50,6 +50,7 @@ A solution could support a **registrar** that is either the authenticated user o
   * Shared-With-Me, Requesting Party being able to access that have already been shared to them
   * Request management, failed access attempts generated "access requests", needs to be approved by an "effective" owner
 * Allow use of either **registrar** mode on a per resource basis
+  * REST API calls can explicitly set the `rosa` to either true or false.
 
 # What
 
