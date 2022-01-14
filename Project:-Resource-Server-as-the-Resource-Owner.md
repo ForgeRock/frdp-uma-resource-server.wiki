@@ -113,28 +113,36 @@ Extend the `rs` Object to contain a new `registrar` Object.  The `default` attri
 | `id` | `true`  | "uma_rosa" | Authenticated proxy account identifier for ROSA |
 | `password` | `true` | "password" | Password value for the proxy account ROSA |
 
-Example `resource-server.json` for default **registrar** set to "username":
+Example `resource-server.json` for setting **registrar** mode to "username" as the default:
 
 ```
 "rs": {
   ...
   "registrar": {
-    "default": "username"
+    "mode": "username"
   },
   ...
 }
 ```
 
-Example `resource-server.json` for default **registrar** set to "rosa":
+Example `resource-server.json` for setting **registrar** mode to "rosa" as the default:
 
 ```
 {
   "rs": {
     ...,
     "registrar": {
-      "default": "rosa",
-      "id": "uma_rosa",
-      "password": ""
+      "mode": "rosa",
+      "accounts": [
+        {
+          "id": "uma_rosa",
+          "password": ""
+        },
+        {
+          "id": "org_rosa",
+          "password": ""
+        }
+      ]
     },
     ...
   },
@@ -202,7 +210,7 @@ _Proposed_ Resource Server document for a `resource`:
 
 The APIs will support SSO session tokens that are authenticated with the `rsadmin` "admin" account in addition to a real end-user's SSO session username.  See the following conditions for SSO session tokens.
 
-| SSO Session | Registrar | Owner    | REST API calls |
+| SSO Session | Mode      | Owner    | REST API calls |
 |-------------|-----------|----------|---------|
 | User        | rosa      | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** with `rosa=true` option. |
 | User        | username  | username | Can ONLY create, read, update, delete records for the username Can override the default **registrar** with `rosa=false` option.|
