@@ -210,7 +210,7 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 | Admin       | username  | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** with `rosa=false` option. |
 | Admin       | rosa      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
-The "Manage" API provides the following new capabilities:
+The "Manage" API `/manage` provides the following new capabilities:
 
 * Change `owner` attribute:
   * Can only be done by the admin account
