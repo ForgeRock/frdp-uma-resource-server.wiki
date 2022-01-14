@@ -210,12 +210,12 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 | Admin       | username  | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** with `rosa=false` option. |
 | Admin       | rosa      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
-The "Management" API provides the following:
+The "Management" API provides the following updates:
 
 * Change `owner` attribute:
-  * Can only be done by the authenticated admin account
-  * The **registrar** MUST be set to `rosa` for the resource
-  * The `owner` value can not be empty.  The value should be an existing (or future) valid unique identifier.
+  * Can only be done by the admin account
+  * The **registrar** MUST be set to `rosa` for the given resource
+  * The `owner` value can not be empty.  The value should be an existing (or future) valid username that can authenticate.
 * Add, Change, Delete `subject` attribute:
   * Set the value to an Array of strings.
   * The array values should be non-empty strings that represent usernames that can authenticate.
