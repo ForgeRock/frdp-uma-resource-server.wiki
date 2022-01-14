@@ -87,18 +87,18 @@ The use of a Resource Owner Service Account (ROSA) to manage a resource has the 
 
 ## Resource Server 
 
-The Resource Sever will have a new configuration option called `mode`.  The `mode` determines how UMA resources are managed.  This includes Resource management operations:
+The Resource Sever will have a new configuration option to set the default **registrar** mode to either `rosa` or `username`.  The **registrar** determines how UMA resources are registered to the Authorization Server (AS) and how policies are managed.  This includes the following resource management operations:
 
 * Creation
-* Registration
+* Registration (UMA)
 * Update (meta data attributes)
 * Policy management
 * Delete
 
 | Mode | Description | Resource Record |
 |------|-------------|-----------------|
-| `person` | The UMA registered owner will be the authenticated (SSO Token) owner. This is the default (traditional) mode. | The `owner` attribute will be the SSO Token user login.
-| `service` | The UMA registered owner will be the Resource Server Service Account (ROSA).  The authenticated user (SSO Token) they will be used to set the `owner`. | The `owner` attribute will be the SSO Token username. The `rosa` attribute will be the ROSA value.  The the REST API sets the `owner`, then this value will be used to set the `owner` attribute.
+| `username` | The UMA registered owner will be the authenticated (SSO Token) username. | The `owner` attribute will be the SSO Token username. The `registrar` attribute will be the SSO Token username.
+| `rosa` | The UMA registered owner will be the Resource Server Service Account (ROSA). | The `owner` attribute will be the SSO Token username. The `registrar` attribute will be the ROSA value.  An administrator operation can set the `owner` attribute to a different non-empty value.
 
 ### Configuration change:
 
