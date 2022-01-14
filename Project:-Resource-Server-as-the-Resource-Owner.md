@@ -212,6 +212,12 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 
 The "Management" API provides the following:
 
-* Change owner
-  * The **registrar** MUST be set to `rosa`
+* Change `owner` attribute:
+  * Can only be done by the authenticated admin account
+  * The **registrar** MUST be set to `rosa` for the resource
   * The `owner` value can not be empty.  The value should be an existing (or future) valid unique identifier.
+* Add, Change, Delete `subject` attribute:
+  * Set the value to an Array of strings.
+  * The array values should be non-empty strings that represent usernames that can authenticate.
+
+
