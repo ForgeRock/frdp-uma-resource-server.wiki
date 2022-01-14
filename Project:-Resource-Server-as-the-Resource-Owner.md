@@ -197,6 +197,7 @@ _Proposed_ Resource Server document for a `resource`:
     "owner": "",
     "access": "",
     "registrar": "",
+    "rosa": true | false,
     "subject": [ "" ],      
     "meta": { ... },
     "content": { ... },
