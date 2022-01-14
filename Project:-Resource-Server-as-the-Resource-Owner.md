@@ -200,13 +200,15 @@ _Proposed_ Resource Server document for a `resource`:
 
 ### REST API changes
 
-The APIs will support SSO session tokens that are authenticated with the `rsadmin` "admin" account instead of a real end-user's SSO session username.  See the following conditions for SSO session tokens.
+The APIs will support SSO session tokens that are authenticated with the `rsadmin` "admin" account in addition to a real end-user's SSO session username.  See the following conditions for SSO session tokens.
 
-| SSO Session | owner attribute | REST API calls |
-|-------------|-----------------|---------|
-| User        | SSO username | Can ONLY create, read, update, delete records for the username |
-| Admin       | SSO username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. |
-| Admin       | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
+| SSO Session | Registrar | Owner    | REST API calls |
+|-------------|-----------|----------|---------|
+| User        | rosa      | username | Can ONLY create, read, update, delete records for the username |
+| User        | username  | username | Can ONLY create, read, update, delete records for the username |
+| Admin       | rosa      | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. |
+| Admin       | username  | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. |
+| Admin       | rosa      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
 The "Management" API provides the following:
 
