@@ -119,7 +119,7 @@ Example `resource-server.json` for setting **registrar** mode to "username" as t
 "rs": {
   ...
   "registrar": {
-    "mode": "username"
+    "id": "_self_"
   },
   ...
 }
@@ -132,10 +132,10 @@ Example `resource-server.json` for setting **registrar** mode to "rosa" as the d
   "rs": {
     ...,
     "registrar": {
-      "mode": "rosa",
+      "id": "default_rosa",
       "accounts": [
         {
-          "id": "uma_rosa",
+          "id": "default_rosa",
           "password": ""
         },
         {
@@ -211,11 +211,11 @@ _Proposed_ Resource Server document for a `resource`:
 
 The APIs will support SSO session tokens that are authenticated with the `rsadmin` "admin" account in addition to a real end-user's SSO session username.  See the following conditions for SSO session tokens.
 
-| SSO Session | Mode      | Owner    | REST API calls |
+| SSO Session | Registrar | Owner    | REST API calls |
 |-------------|-----------|----------|---------|
-| User        | rosa -or- username | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** mode. |
-| Admin       | rosa -or- username | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
-| Admin       | rosa      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
+| User        | \_self\_ -or- *rosa* | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** mode. |
+| Admin       | \_self\_ -or- *rosa* | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
+| Admin       | *rosa*      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
 The "Manage" API `/manage` provides the following new capabilities:
 
