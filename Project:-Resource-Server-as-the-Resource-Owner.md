@@ -36,6 +36,7 @@ A solution could support a **registrar** that is either the authenticated userna
   * Default **registrar** id: use a ROSA (account id) or the authenticated username (\_self\_) for registration
 * Provide an API option to set the `registrar` and `owner` parameters
 * Admin accounts would be enabled to perform resource management via automated / proxy systems
+* After a resource has been "registered" (UMA Resource registration), the `registrar` can **not** be changed.
 
 ## Phased development
 
