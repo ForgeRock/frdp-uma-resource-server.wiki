@@ -224,13 +224,12 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 The "Manage" API `/manage` provides the following new capabilities:
 
 * Change `owner` attribute:
-  * Can only be done by the admin account
-  * The **registrar** MUST be set to `rosa` for the given resource
+  * Can only be done by the "admin" account
+  * The **registrar** MUST be set to a `rosa` account, for the given resource
   * The `owner` value can not be empty.  The value should be an existing (or future) valid username that can authenticate.
 * Add, Change, Delete `subject` attribute:
   * Set the value to an Array of strings.
   * The array values should be non-empty strings that represent usernames that can authenticate.
-
 
 ### Implementation changes
 
@@ -240,10 +239,9 @@ This interface (REST end point) is used to manage the life-cycle of resources by
 
 | Method | URI | Params | Description|
 |--------|-----|-------------|-------|
-| POST | `/manage/resources` | `registrar=_self_ or {rosa_id}`, `owner={username}`| Create a new resource.  All users can set the `registrar`.  Only an admin user can set the `owner`, if *registrar* is "{rosa_id}" |
+| POST | `/manage/resources` | `registrar=_self_ or {rosa_id}`, `owner={username}`| Create a new resource.  All users can set the `registrar`.  Only an "admin" user can set the `owner`, if *registrar* is a "{rosa_id}" account |
 | GET | `/manage/resources` | | Get the collection of resource identifiers where the authenticated user is the owner of a resource. |
 | GET | `/manage/resources/{id}` | | Get the resource details: meta, content, register, policy.  The authenticated user *must* be the owner or an admin account. |
-
 
 **`/share`**
 
