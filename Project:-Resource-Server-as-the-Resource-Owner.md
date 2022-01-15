@@ -237,11 +237,13 @@ The "Manage" API `/manage` provides the following new capabilities:
 
 This interface (REST end point) is used to manage the life-cycle of resources by the traditional UMA Resource Owner (RO).  It is used by the "end user" account (the owner) to manage their own resources, as defined by the resource record's `owner` attribute.  It is also be used the "admin" account to manage **any** resource.
 
-| Method | URI | Params | Description|
+| Method | URI | Allowed Params | Description|
 |--------|-----|-------------|-------|
 | POST | `/manage/resources` | `registrar=_self_ or {rosa_id}`, `owner={username}`| Create a new resource.  All users can set the `registrar`.  Only an "admin" user can set the `owner`, if *registrar* is a "{rosa_id}" account |
 | GET | `/manage/resources` | | Get the collection of resource identifiers where the authenticated user is the owner of a resource. |
 | GET | `/manage/resources/{id}` | | Get the resource details: meta, content, register, policy.  The authenticated user *must* be the owner or an admin account. |
+| PUT | `/manage/resources/{id}` | `owner={username}` | Update an existing resource.  Can change the `owner` of a resource to a non-empty value.  The current "owner" of a resource can change the `owner` to another value.  An "admin" user can change the `owner` for any resource. |
+| DELETE | `/manage/resources/{id}` | | Delete the resource.  The "owner" can only delete their own resources.  An "admin" user can delete any resource. |
 
 **`/share`**
 
