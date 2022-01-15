@@ -3,9 +3,9 @@
 A traditional deployment of an UMA solution has an authenticated "human user" perform Resource Owner (RO) operations.  These operations include the registration and maintenance of UMA resources.  There are situations where a "human user" Resource Owner is not able to execute operations.  This project evaluates the concept of having the Resource Server (RS) act as a Resource Owner (RO).  The list below outlines some of the issues and opportunities that could be addressed by this project:
 
 * An organization may have resources that are not "owned" by a specific / unique (human) owner
-* The resources are owned or managed by the organization
+* The resources are owned or managed by an organization
 * There may be a need to change the owner of a resource  
-* More than one user needs to perform management tasks for a given resource
+* Need for "admin" access to perform management tasks for resources
 * Complexity of managing tokens, Protection API Token (PAT)
 
 # How
@@ -19,7 +19,7 @@ A traditional deployment of an UMA solution has an authenticated "human user" pe
 * The resource record would be updated to contain information about the ROSA, via a new `registrar` attribute
 * The resource record would optionally maintain information about subject(s) for whom the resource is about
 * Configuration would be extended to support registrar capabilities
-* Each resource can have the `registrar` set to either the authenticate username or the ROSA
+* Each resource can have the `registrar` set to either the authenticate `username` or the ROSA
 * Extend the `manage` API to support the `registrar` and `subject` capabilities
 
 ## The Authorization Server (AS)
@@ -30,7 +30,7 @@ A traditional deployment of an UMA solution has an authenticated "human user" pe
 
 ## Registration options
 
-A solution could support a **registrar** that is either the authenticated user or the ROSA on a per resource basis.  A deployment of the Resource Server could be configured to "default" the **registrar** value to either mode: "user" or "rosa".  The **registrar** mode could be explicitly set via an API flag: `rosa=true` or `rosa=false`.
+A solution could support a **registrar** that is either the authenticated username or the ROSA on a per resource basis.  A deployment of the Resource Server could be configured to "default" the **registrar** value to either use the authenticated `username` with **\_self\_** or a **rosa** account.  The **registrar** can be explicitly set (override) via an API flag: `registrar=_self_` or `registrar={rosa_id}`.
 
 * System wide setting for the following:
   * Default **registrar** mode: use ROSA or the authenticated username for registration
