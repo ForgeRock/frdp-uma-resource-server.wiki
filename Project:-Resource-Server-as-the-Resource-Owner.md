@@ -99,10 +99,10 @@ The Resource Sever will have a new configuration option to set the default **reg
 * Policy management
 * Delete
 
-| Mode | Description | Resource Record |
+| Id | Description | Resource Record |
 |------|-------------|-----------------|
-| `username` | The UMA registered owner will be the authenticated (SSO Token) username. | The `owner` attribute will be the SSO Token username. The `registrar` attribute will be the SSO Token username.
-| `rosa` | The UMA registered owner will be the Resource Server Service Account (ROSA). | The `owner` attribute will be the SSO Token username. The `registrar` attribute will be the ROSA value.  An administrator operation can set the `owner` attribute to a different non-empty value.
+| `_self_` | The UMA registered owner will be the authenticated (SSO Token) username. | The `owner` attribute will be the SSO Token username. The `registrar` attribute will be the SSO Token username.
+| `rosa account` | The UMA registered owner will be a Resource Server Service Account (ROSA) account id. | The `owner` attribute will be the SSO Token username. The `registrar` attribute will be the ROSA account id.  An administrator operation can set the `owner` attribute to a different *non-empty* value.
 
 ### Configuration change:
 
@@ -112,9 +112,9 @@ Extend the `rs` Object to contain a new `registrar` Object.  The `default` attri
 
 | Attribute | Required | Value |Description |
 |-----------|----------|-------|-------------|
-| `default` | `true` | `username`, `rosa` | For `username`, the authenticated username is used for the PAT, registration, policies. For `rosa`, the ROSA is used for the PAT, registration, policies |
-| `id` | `true`  | "uma_rosa" | Authenticated proxy account identifier for ROSA |
-| `password` | `true` | "password" | Password value for the proxy account ROSA |
+| `id` | `true` | `_self_`, `rosa account id` | For `_self_`, the authenticated username is used for the PAT, registration, policies. For `rosa account id`, the ROSA is used for the PAT, registration, policies |
+| `accounts.id` | `true`  | "default_rosa" | Authenticated proxy account identifier for ROSA |
+| `accounts.password` | `true` | "password" | Password value for the proxy account ROSA |
 
 Example `resource-server.json` for setting **registrar** mode to "username" as the default:
 
@@ -122,7 +122,8 @@ Example `resource-server.json` for setting **registrar** mode to "username" as t
 "rs": {
   ...
   "registrar": {
-    "id": "_self_"
+    "id": "_self_",
+    ...
   },
   ...
 }
