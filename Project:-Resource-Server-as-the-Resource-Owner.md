@@ -62,6 +62,7 @@ A solution could support a **registrar** that is either the authenticated userna
 | Owner | 1 | `String` | Identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  The value is either set to the `username` of the authenticated user or can be set to another non-empty value by an administrator.
 | Registrar | 0,1 | `String` | Identifier for the "account" that is used to register a UMA resource and manage policies.  The value is either the authenticated `username` or a valid Resource Owner Service Account (ROSA).  This is the identifier that will be associated with the UMA Resource Owner and the UMA Protection API Token (PAT).  If the value is empty, the resource is not an UMA registered resource (there is no `registration` GUID value).
 | Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.  A value should be a username that can be used for authentication.  Used for finding resource that "are about" a specific subject.
+| Username | 1 | `String` | A unique identifier for a "user" that has been authenticated.  Authentication can be provided by a SSO session or OAuth/OIDC token
 
 This project would have the following changes / features:
 
@@ -70,9 +71,10 @@ This project would have the following changes / features:
   * Different Resource Owner Service Accounts could be used.  
 * Authorization Server (AS) resources would be registered by the Resource Owner Service Account (ROSA).
 * The Resource Server's metadata, for resources, would be enhanced:
-  * If ROSA is used, store identifier in `rosa` attribute
+  * If ROSA is used, store ROSA identifier in `registrar` attribute and set `rosa` attribute to `true`
+  * Else store username identifier in `registrar` attribute and set `rosa` attribute to `false`
 * Saving of a resource's subject(s)
-* The `owner` can be changed
+* The `owner` can be changed **ONLY** if the `registrar` is a ROSA account
 * New array of `subject` strings. Could be used for searching / reporting
 
 The use of a Resource Owner Service Account (ROSA) to manage a resource has the following "pros" and "cons":
@@ -89,7 +91,7 @@ The use of a Resource Owner Service Account (ROSA) to manage a resource has the 
 
 ## Resource Server 
 
-The Resource Sever will have a new configuration option to set the default **registrar** mode to either `rosa` or `username`.  The **registrar** determines how UMA resources are registered to the Authorization Server (AS) and how policies are managed.  This includes the following resource management operations:
+The Resource Sever will have a new configuration option to set the default **registrar** id to either a `rosa account` or `_self_` authenticated username.  The **registrar** determines how UMA resources are registered to the Authorization Server (AS) and how policies are managed.  This includes the following resource management operations:
 
 * Creation
 * Registration (UMA)
