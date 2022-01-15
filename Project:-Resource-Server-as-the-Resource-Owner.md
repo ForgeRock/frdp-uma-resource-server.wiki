@@ -33,8 +33,8 @@ A traditional deployment of an UMA solution has an authenticated "human user" pe
 A solution could support a **registrar** that is either the authenticated username or the ROSA on a per resource basis.  A deployment of the Resource Server could be configured to "default" the **registrar** value to either use the authenticated `username` with **\_self\_** or a **rosa** account.  The **registrar** can be explicitly set (override) via an API flag: `registrar=_self_` or `registrar={rosa_id}`.
 
 * System wide setting for the following:
-  * Default **registrar** mode: use ROSA or the authenticated username for registration
-* Provide an API option to set the `rosa` flag
+  * Default **registrar** id: use a ROSA (account id) or the authenticated username (\_self\_) for registration
+* Provide an API option to set the `registrar` and `owner` parameters
 * Admin accounts would be enabled to perform resource management via automated / proxy systems
 
 ## Phased development
@@ -42,15 +42,16 @@ A solution could support a **registrar** that is either the authenticated userna
 * Change MongoDB document format:
   * Add `registrar` attribute (String) to the record object
   * Add `subject` attribute (String Array) to the record object
+  * Add `rosa` attribute (Boolean) to indicate if the registrar value is a ROSA
 * Implement configuration of Resource Owner Service Account (ROSA)
-  * Global default for **registrar** mode
+  * Global default for **registrar** id, either a *rosa id* or *\_self\_*
   * Configuration of the service account
   * Resource management: create, register, policy, update, delete
   * Discovery, getting resources that are "discoverable" for a given owner
   * Shared-With-Me, Requesting Party being able to access that have already been shared to them
   * Request management, failed access attempts generated "access requests", needs to be approved by an "effective" owner
 * Allow use of either **registrar** mode on a per resource basis
-  * REST API calls can explicitly set the `rosa` to either true or false.
+  * REST API calls can explicitly set the `registrar` and  `username` parameters.
 
 # What
 
