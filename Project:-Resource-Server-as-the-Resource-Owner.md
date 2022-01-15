@@ -213,8 +213,8 @@ The APIs will support SSO session tokens that are authenticated with the `rsadmi
 
 | SSO Session | Registrar | Owner    | REST API calls |
 |-------------|-----------|----------|---------|
-| User        | \_self\_ -or- *rosa* | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** mode. |
-| Admin       | \_self\_ -or- *rosa* | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
+| User        | \_self\_ or *rosa* | username | Can ONLY create, read, update, delete records for the username. Can override the default **registrar** mode. |
+| Admin       | \_self\_ or *rosa* | username | Can create, read, update, delete ANY record.  Can override the `owner` attribute value, but the `owner` attribute can not be empty. Can override the default **registrar** mode. |
 | Admin       | *rosa*      | non-empty value  | Can create, read, update, delete ANY record.  The ability to override the `username` is only allowed with **registrar** mode set to `rosa` |
 
 The "Manage" API `/manage` provides the following new capabilities:
@@ -236,7 +236,7 @@ This interface (REST end point) is used to manage the life-cycle of resources by
 
 | Method | URI | Params | Description|
 |--------|-----|-------------|-------|
-| POST | `/manage/resources` | `mode=rosa or username`, `owner=username`| Create a new resource.  All users can set the `mode`.  Only an admin user can set the `owner`, if mode is "rosa" |
+| POST | `/manage/resources` | `registrar=_self_ or {rosa_id}`, `owner={username}`| Create a new resource.  All users can set the `registrar`.  Only an admin user can set the `owner`, if *registrar* is "{rosa_id}" |
 | GET | `/manage/resources` | | Get the collection of resource identifiers where the authenticated user is the owner of a resource. |
 | GET | `/manage/resources/{id}` | | Get the resource details: meta, content, register, policy.  The authenticated user *must* be the owner or an admin account. |
 
