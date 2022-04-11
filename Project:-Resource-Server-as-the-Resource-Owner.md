@@ -61,8 +61,8 @@ A solution could support a **registrar** that is either the authenticated `usern
 
 | Terminology | Quantity | Type | Description |
 | ---- | -------- | ---- | ----------- |
-| Owner | 1 | `String` | Identifier for the owner of the resource.  Will eventually need to be authenticated by the Authorization Server (AS) if used to perform management operations on the resource.  The value is either set to the `username` of the authenticated user or can be set to another non-empty value by an administrator.
-| Registrar | 0,1 | `String` | Identifier for the "account" that is used to register a UMA resource and manage policies.  The value is either the authenticated `username` or a valid Resource Owner Service Account (ROSA).  This is the identifier that will be associated with the UMA Resource Owner and the UMA Protection API Token (PAT).  If the value is empty, the resource is not an UMA registered resource (there is no `registration` GUID value).
+| Owner | 0,1 | `String` | Identifier for the owner of the resource.  The value is typically set to a `username` of an authenticated user.  If the value is empty, the resource is considered "owned" by the organization.
+| Registrar | 0,1 | `String` | Identifier for the "account" that is used to register a UMA resource and manage policies.  The value is either the authenticated `username` or a valid Resource Owner Service Account (ROSA).  This is the identifier that will be associated with the UMA Resource Owner and the UMA Protection API Token (PAT).  If the value is empty, the resource is not a UMA registered resource (there is no `registration` GUID value).
 | Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.  A value should be a username that can be used for authentication.  Used for finding resource that "are about" a specific subject.
 | Username | 1 | `String` | A unique identifier for a "user" that has been authenticated.  Authentication can be provided by a SSO session or OAuth/OIDC token
 
