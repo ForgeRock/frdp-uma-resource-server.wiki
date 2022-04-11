@@ -16,8 +16,9 @@ A traditional deployment of an UMA solution has an authenticated "human user" pe
 * The ROSA authenticates to the Authorization Server (AS) and generates / manages a UMA PAT
 * Resource management operations (create, register, update, share, delete) can be implemented by the ROSA
 * The ROSA would create and maintain Authorization Server (AS) ForgeRock Access Manager policies
-* The resource record would be updated to contain information about the ROSA, via a new `registrar` attribute
-* The resource record would optionally maintain information about subject(s) for whom the resource is about
+* The Resource Server (RS) resource record would be updated to:
+  * contain information about the ROSA, via a new `registrar` attribute
+  * optionally maintain information about subject(s) for whom the resource is about
 * Configuration would be extended to support registrar capabilities
 * Each resource can have the `registrar` set to either the authenticate `username` or the ROSA
 * Extend the `manage` API to support the `registrar` and `subject` capabilities
