@@ -39,6 +39,15 @@ A solution could support a **registrar** that is either the authenticated `usern
 * Admin accounts would be enabled to perform resource management via automated / proxy systems
 * After a resource has been "registered" (UMA Resource registration), the `registrar` can **not** be changed.
 
+The following table outlines the possible UMA registration options:
+
+| Owner | Registrar | Mode | Implementation
+|-------|-----------|------|---------------
+| not set | not set | Default | If the default configuration is **authenticated**, this is an error (username must be set).  If the default configuration is **rosa**, the UMA Registration process will use the ROSA. Only administrators of the Resource Server can make changes to the resource.
+| authen username | not set or `\_self\_` | Traditional / Legacy | A PAT will be needed for the authenticated user.  The UMA registration process will use the authenticated user as the UMA Owner.  Only the authenticated user can make changes to the resource.
+| not set | `rosa_id` | ROSA | The Resource Owner Service Account (ROSA) is used for the UMA registration process.  Only administrators of the Resource Server can make changes to the resource.
+| authen username | `rosa_id` | ROSA | The Resource Owner Service Account (ROSA) is used for the UMA registration process.  The username value is set in the resource record `owner` attribute.  Only administrators of the Resource Server can make changes to the resource.
+
 ## Phased development
 
 * Change MongoDB document format:
@@ -61,7 +70,7 @@ A solution could support a **registrar** that is either the authenticated `usern
 
 | Terminology | Quantity | Type | Description |
 | ---- | -------- | ---- | ----------- |
-| Owner | 0,1 | `String` | Identifier for the owner of the resource.  The value is set to a `username` of an authenticated user when ROSA is not used.  If the value is empty, the resource is considered "owned" by the organization.
+| Owner | 0,1 | `String` | Identifier for the owner of the resource.  The value is set to a `username` of an authenticated user.  If the value is empty, the resource is considered "owned" by the organization.
 | Registrar | 0,1 | `String` | Identifier for the "account" that is used to register a UMA resource and manage policies.  The value is either the authenticated `username` or a valid Resource Owner Service Account (ROSA).  This is the identifier that will be associated with the UMA Resource Owner and the UMA Protection API Token (PAT).  If the value is empty, the resource is not a UMA registered resource (there is no `registration` GUID value).
 | Subject | 0, 1, + | `Array` | An array of Strings containing the unique identifier of subjects.  Subjects are for whom the resource is about.  May be empty, have one or more values.  A value should be a username that can be used for authentication.  Used for finding resource that "are about" a specific subject.
 | Username | 1 | `String` | A unique identifier for a "user" that has been authenticated.  Authentication can be provided by a SSO session or OAuth/OIDC token
