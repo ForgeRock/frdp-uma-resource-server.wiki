@@ -44,7 +44,7 @@ The following table outlines the possible UMA registration options:
 | Owner | Registrar | Mode | Implementation
 |-------|-----------|------|---------------
 | not set | not set | Default | If the default configuration is **authenticated**, this is an error (username must be set).  If the default configuration is **rosa**, the UMA Registration process will use the ROSA. Only administrators of the Resource Server can make changes to the resource.
-| authen username | not set or `\_self\_` | Traditional / Legacy | A PAT will be needed for the authenticated user.  The UMA registration process will use the authenticated user as the UMA Owner.  Only the authenticated user can make changes to the resource.
+| authen username | not set or `_self_` | Traditional / Legacy | A PAT will be needed for the authenticated user.  The UMA registration process will use the authenticated user as the UMA Owner.  Only the authenticated user can make changes to the resource.
 | not set | `rosa_id` | ROSA | The Resource Owner Service Account (ROSA) is used for the UMA registration process.  Only administrators of the Resource Server can make changes to the resource.
 | authen username | `rosa_id` | ROSA | The Resource Owner Service Account (ROSA) is used for the UMA registration process.  The username value is set in the resource record `owner` attribute.  Only administrators of the Resource Server can make changes to the resource.
 
@@ -213,7 +213,6 @@ _Proposed_ Resource Server document for a `resource`:
     "owner": "",
     "access": "",
     "registrar": "",
-    "rosa": true | false,
     "subject": [ "" ],      
     "meta": { ... },
     "content": { ... },
