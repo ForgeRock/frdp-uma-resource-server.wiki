@@ -92,7 +92,8 @@ The use of a Resource Owner Service Account (ROSA) to manage a resource has the 
 
 * **Pros:**
   * Management of the Protection API Token (PAT) can be completely controlled by the Resource Server
-  * Ability to create policy "on behalf" of another user ... setting the `owner` attribute
+  * Ability to create policy "on behalf" of another user
+  * Setting / changing the `owner` attribute
 * **Cons:**
   * Authorization Server does not know who the "human" UMA owner is
   * Real resource owner(s) would not be able to manage resources through the Authorization Server (AS) User Interfaces or APIs, ForgeRock Access Manager
